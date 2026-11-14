@@ -6,21 +6,35 @@
  |___|___/___/\__,_|_.__/ \___|_|
 ```
 
-Issabel is an open source distribution and GUI for Unified Communications system
+Issabel es una distribución y una interfaz gráfica de código abierto para sistemas de comunicaciones unificadas, derivada de Elastix&copy;.
 
-It uses the [Asterisk©](http://www.asterisk.org/ "Asterisk Home Page") open source PBX software as its core.
+Usa como núcleo el software de PBX de código abierto [Asterisk©](http://www.asterisk.org/ "Página de Asterisk").
 
-First Boot
+Config Helpers
 ----
 
-This module contains (or should contain) helper scripts to configure some
-aspects of the system
+Este módulo contiene scripts de ayuda para configurar algunos aspectos del sistema.
 
-
-License
+Modernización (este fork)
 ----
 
-GPLv2 or Later
+Este fork ([tlaniapbx/config_helpers](https://github.com/tlaniapbx/config_helpers)) es parte
+del port de Issabel a AlmaLinux 10, PHP 8.5 y MariaDB 11.8 (ver
+[tlaniapbx/framework](https://github.com/tlaniapbx/framework)). La rama `main` contiene el
+trabajo, sobre la `main` del original.
+
+**Cambios respecto del original:** el spec RPM se instala en EL10.
+
+- Las versiones 11.x de MariaDB (por ejemplo `mariadb11.8` en EL10) no proveen los nombres
+  `mariadb` ni `mariadb-server`, así que el spec pide `/usr/bin/mysql` y
+  `(mariadb-server or mariadb-server-any)`.
+- La dependencia de archivo `/bin/cp` se reemplaza por `coreutils`: con usrmerge, dnf no puede
+  resolver `/bin/cp`.
+
+Licencia
+----
+
+GPLv2 o posterior. Texto oficial del aviso de licencia:
 
 >This program is free software; you can redistribute it and/or
 >modify it under the terms of the GNU General Public License
