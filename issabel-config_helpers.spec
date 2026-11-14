@@ -12,10 +12,12 @@ BuildArch: noarch
 #%if 0%{?el7}
 #Requires: mysql, mysql-server, dialog
 #%else
-Requires: mariadb, mariadb-server, dialog
+# MariaDB 11.x streams (e.g. mariadb11.8 on EL10) don't provide the plain
+# mariadb/mariadb-server names: require the client binary and the server capability.
+Requires: /usr/bin/mysql, (mariadb-server or mariadb-server-any), dialog
 #%endif
 Requires: sed, grep, dialog
-Requires: /bin/cp
+Requires: coreutils
 Provides: elastix-config_helpers
 
 %description
