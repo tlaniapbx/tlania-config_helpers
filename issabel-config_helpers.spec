@@ -3,7 +3,7 @@
 Summary: Issabel Configuration Helpers
 Name:    issabel-config_helpers
 Version: 5.0.0
-Release: 1
+Release: 2
 License: GPL
 Group:   Applications/System
 Source0: issabel-%{modname}-%{version}.tar.gz
@@ -43,3 +43,7 @@ rm -rf $RPM_BUILD_ROOT
 /usr/bin/issabel-change-sip
 
 %changelog
+* Wed Nov 18 2026 Issabel modernization <noreply@issabel.invalid> - 5.0.0-2
+- issabel-change-language: parse /tmp/ipbx.lang instead of sourcing it as
+  root, trust it only when root-owned and not writable by others, and create
+  it with noclobber (any local user could run code as root).

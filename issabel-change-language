@@ -104,11 +104,36 @@ fi
 fi
 }
 
+# /tmp/ipbx.lang carries the selection to install_amp and issabel-admin-passwords
+# (root). /tmp is world-writable: only a regular, root-owned file that nobody
+# else can write is trusted, and it is parsed, never sourced.
+LANGFILE=/tmp/ipbx.lang
+
+function lang_file_trusted() {
+    [ -f "$LANGFILE" ] && [ ! -L "$LANGFILE" ] &&
+    [ -n "$(find "$LANGFILE" -maxdepth 0 -user root ! -perm /022 2>/dev/null)" ]
+}
+
 function write_selection() {
-    echo "webLang=$webLang" >/tmp/ipbx.lang
-    echo "fopLang=$fopLang" >>/tmp/ipbx.lang
-    echo "ipbxLang=$ipbxLang" >>/tmp/ipbx.lang
-    echo "selLang=$selLang" >>/tmp/ipbx.lang
+    rm -f "$LANGFILE"
+    if ! (set -C; umask 022; printf 'webLang=%s\nfopLang=%s\nipbxLang=%s\nselLang=%s\n' \
+            "$webLang" "$fopLang" "$ipbxLang" "$selLang" > "$LANGFILE"); then
+        echo "ERROR: cannot create $LANGFILE" >&2
+        exit 3
+    fi
+}
+
+function read_selection() {
+    local key value
+    while IFS='=' read -r key value; do
+        case "$value" in *[!A-Za-z_]*) continue ;; esac
+        case "$key" in
+            webLang) webLang=$value ;;
+            fopLang) fopLang=$value ;;
+            ipbxLang) ipbxLang=$value ;;
+            selLang) selLang=$value ;;
+        esac
+    done < "$LANGFILE"
 }
 
 # Loads mysql root password
@@ -130,7 +155,12 @@ then
 
 # No argument supplied, check for /tmp/ipbx.lang 
 
-if [ ! -f /tmp/ipbx.lang ]; then
+if [ -e "$LANGFILE" ] && ! lang_file_trusted; then
+    echo "WARNING: ignoring $LANGFILE (not a root-owned regular file)" >&2
+    rm -f "$LANGFILE"
+fi
+
+if [ ! -f "$LANGFILE" ]; then
 
 check_dialog
 
@@ -170,8 +200,8 @@ set_lang_variables
 
 else
    # this sets languages as set_lang_variables based on selection, but from saved lang file
-   set -o allexport && source /tmp/ipbx.lang && set +o allexport
-   rm -f /tmp/ipbx.lang
+   read_selection
+   rm -f "$LANGFILE"
 fi
 
 else
