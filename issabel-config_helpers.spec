@@ -43,7 +43,7 @@ rm -rf $RPM_BUILD_ROOT
 /usr/bin/issabel-change-sip
 
 %changelog
-* Wed Nov 18 2026 Issabel modernization <noreply@issabel.invalid> - 5.0.0-2
+* Wed Nov 18 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-2
 - issabel-change-language: parse /tmp/ipbx.lang instead of sourcing it as
   root, trust it only when root-owned and not writable by others, and create
   it with noclobber (any local user could run code as root).
