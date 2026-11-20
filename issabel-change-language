@@ -23,7 +23,7 @@ function logo()
 }
 
 function set_lang_variables() {
-#Set *non standard* GUI languages
+#Establecer idiomas de la GUI *no estándar*
 case $selLang in
     pt_BR)
         webLang="br"
@@ -104,9 +104,9 @@ fi
 fi
 }
 
-# /tmp/ipbx.lang carries the selection to install_amp and issabel-admin-passwords
-# (root). /tmp is world-writable: only a regular, root-owned file that nobody
-# else can write is trusted, and it is parsed, never sourced.
+# /tmp/ipbx.lang lleva la selección a install_amp e issabel-admin-passwords
+# (root). /tmp es escribible por todos: solo se confía en un archivo regular propiedad de root que nadie
+# más puede escribir, y se analiza, nunca se carga con source.
 LANGFILE=/tmp/ipbx.lang
 
 function lang_file_trusted() {
@@ -148,12 +148,12 @@ else
 fi
 
 
-# Start MAIN section
+# Inicio de la sección MAIN
 
 if [ $# -eq 0 ];
 then
 
-# No argument supplied, check for /tmp/ipbx.lang 
+# No se proporcionó argumento, verificar /tmp/ipbx.lang 
 
 if [ -e "$LANGFILE" ] && ! lang_file_trusted; then
     echo "WARNING: ignoring $LANGFILE (not a root-owned regular file)" >&2
@@ -192,20 +192,20 @@ selLang=$((dialog --backtitle "Issabel" --no-tags \
  > /dev/tty) 2>&1)
 if [ -z $selLang ]
 then
-    #No language selected
+    #Ningún idioma seleccionado
     exit 2
 fi
 
 set_lang_variables
 
 else
-   # this sets languages as set_lang_variables based on selection, but from saved lang file
+   # esto establece los idiomas como set_lang_variables según la selección, pero desde el archivo de idioma guardado
    read_selection
    rm -f "$LANGFILE"
 fi
 
 else
-    # language argument passed, if valid just apply changes
+    # argumento de idioma pasado, si es válido solo aplicar los cambios
     valid_lang="es en fr pt_BR pr"
     selLang=$1
     if [[ $valid_lang =~ (^|[[:space:]])$selLang($|[[:space:]]) ]]; then
@@ -216,6 +216,6 @@ else
 
 fi
 
-# actually set the language and reloads
+# establecer realmente el idioma y recargar
 set_language
 reload_amportal

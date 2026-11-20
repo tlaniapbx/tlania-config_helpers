@@ -1,14 +1,14 @@
 #!/bin/bash
-# issabel-change-language runs as root and hands the language selection over
-# in /tmp/ipbx.lang. It used to "source" that file, so any local user could
-# plant one and run code as root. Checks the helpers that replace it.
+# issabel-change-language se ejecuta como root y entrega la selección de idioma
+# en /tmp/ipbx.lang. Antes hacía "source" de ese archivo, de modo que cualquier usuario local podía
+# plantar uno y ejecutar código como root. Verifica las funciones auxiliares que lo reemplazan.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 w=$(mktemp -d); trap 'rm -rf "$w"' EXIT
 fails=0
 check() { if eval "$2"; then echo "PASS: $1"; else echo "FAIL: $1"; fails=$((fails+1)); fi; }
 
-# load only the helper functions
+# cargar solo las funciones auxiliares
 sed -n '/^LANGFILE=/,/^# Loads mysql root password/p' "$here/issabel-change-language" > "$w/funcs.sh"
 check "script no longer sources the lang file" "! grep -qE 'source[[:space:]]+(/tmp/ipbx.lang|\"?\\\$LANGFILE)' '$here/issabel-change-language'"
 . "$w/funcs.sh"

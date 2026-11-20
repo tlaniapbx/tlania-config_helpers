@@ -12,8 +12,8 @@ BuildArch: noarch
 #%if 0%{?el7}
 #Requires: mysql, mysql-server, dialog
 #%else
-# MariaDB 11.x streams (e.g. mariadb11.8 on EL10) don't provide the plain
-# mariadb/mariadb-server names: require the client binary and the server capability.
+# Los streams de MariaDB 11.x (p. ej. mariadb11.8 en EL10) no proveen los nombres
+# simples mariadb/mariadb-server: requerir el binario cliente y la capability del servidor.
 Requires: /usr/bin/mysql, (mariadb-server or mariadb-server-any), dialog
 #%endif
 Requires: sed, grep, dialog

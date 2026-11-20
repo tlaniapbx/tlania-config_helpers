@@ -56,11 +56,11 @@ selSIP=$((dialog --backtitle "Issabel" --no-tags \
  > /dev/tty) 2>&1)
 if [ -z $selSIP ]
 then
-    #No channel selected
+    #Ningún canal seleccionado
     exit 2
 fi
 
-#Set ports
+#Establecer puertos
 case $selSIP in
     sip)
         sipPort="5060"
