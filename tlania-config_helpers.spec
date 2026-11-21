@@ -3,7 +3,7 @@
 Summary: Tlania Configuration Helpers
 Name:    tlania-config_helpers
 Version: 5.0.0
-Release: 3
+Release: 4
 License: GPL-3.0-or-later
 Group:   Applications/System
 Source0: tlania-%{modname}-%{version}.tar.gz
@@ -19,6 +19,9 @@ Requires: /usr/bin/mysql, (mariadb-server or mariadb-server-any), dialog
 Requires: sed, grep, dialog
 Requires: coreutils
 Provides: elastix-config_helpers
+# Paquete con el nombre anterior (D5): la actualización lo reemplaza
+Obsoletes: issabel-config_helpers < 5.0.0-4
+Provides: issabel-config_helpers = %{version}-%{release}
 
 %description
 This module contains helper scripts for system configuration
@@ -43,6 +46,9 @@ rm -rf $RPM_BUILD_ROOT
 /usr/bin/tlania-change-sip
 
 %changelog
+* Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-4
+- Renamed from issabel-config_helpers; part of Tlania 1.0.
+
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-3
 - License tag in SPDX form (GPL-3.0-or-later), matching the license texts and source headers.
 
