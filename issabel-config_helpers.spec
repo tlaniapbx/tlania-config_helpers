@@ -3,8 +3,8 @@
 Summary: Issabel Configuration Helpers
 Name:    issabel-config_helpers
 Version: 5.0.0
-Release: 2
-License: GPL
+Release: 3
+License: GPL-3.0-or-later
 Group:   Applications/System
 Source0: issabel-%{modname}-%{version}.tar.gz
 BuildRoot: %{_tmppath}/%{modname}-%{version}-root
@@ -43,6 +43,9 @@ rm -rf $RPM_BUILD_ROOT
 /usr/bin/issabel-change-sip
 
 %changelog
+* Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-3
+- License tag in SPDX form (GPL-3.0-or-later), matching the license texts and source headers.
+
 * Wed Nov 18 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-2
 - issabel-change-language: parse /tmp/ipbx.lang instead of sourcing it as
   root, trust it only when root-owned and not writable by others, and create
