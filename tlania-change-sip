@@ -36,20 +36,20 @@ function check_database()
 function logo()
 {
   dialog --stdout --sleep 1 --backtitle "$BACKTITLE" \
-         --infobox " O @ @\n @ @ O\n @ O O\n   O\nIssabel" \
+         --infobox " O @ @\n @ @ O\n @ O O\n   O\nTlania" \
         7 11
 }
-BACKTITLE=Issabel
+BACKTITLE=Tlania
 check_astVer
 check_dialog
-source /etc/issabel.conf
+source /etc/tlania.conf
 if [ -z $mysqlrootpwd ]
 then
-    echo "ERROR: Cannot load /etc/issabel.conf"
+    echo "ERROR: Cannot load /etc/tlania.conf"
     exit 1
 fi
 check_database
-selSIP=$((dialog --backtitle "Issabel" --no-tags \
+selSIP=$((dialog --backtitle "Tlania" --no-tags \
 --radiolist "Select default SIP channel driver(default port 5060, secondary 5066):" 10 60 10 \
  sip "chan_sip" $optSIP \
  pjsip "chan_pjsip" $optPJSIP \

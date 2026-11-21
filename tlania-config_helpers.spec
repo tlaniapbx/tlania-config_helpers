@@ -1,12 +1,12 @@
 %define modname config_helpers
 
-Summary: Issabel Configuration Helpers
-Name:    issabel-config_helpers
+Summary: Tlania Configuration Helpers
+Name:    tlania-config_helpers
 Version: 5.0.0
 Release: 3
 License: GPL-3.0-or-later
 Group:   Applications/System
-Source0: issabel-%{modname}-%{version}.tar.gz
+Source0: tlania-%{modname}-%{version}.tar.gz
 BuildRoot: %{_tmppath}/%{modname}-%{version}-root
 BuildArch: noarch
 #%if 0%{?el7}
@@ -30,8 +30,8 @@ This module contains helper scripts for system configuration
 rm -rf $RPM_BUILD_ROOT
 
 mkdir -p $RPM_BUILD_ROOT/usr/bin/
-cp issabel-change-language $RPM_BUILD_ROOT/usr/bin/
-cp issabel-change-sip $RPM_BUILD_ROOT/usr/bin/
+cp tlania-change-language $RPM_BUILD_ROOT/usr/bin/
+cp tlania-change-sip $RPM_BUILD_ROOT/usr/bin/
 
 %post
 
@@ -39,8 +39,8 @@ cp issabel-change-sip $RPM_BUILD_ROOT/usr/bin/
 rm -rf $RPM_BUILD_ROOT
 
 %files
-/usr/bin/issabel-change-language
-/usr/bin/issabel-change-sip
+/usr/bin/tlania-change-language
+/usr/bin/tlania-change-sip
 
 %changelog
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-3

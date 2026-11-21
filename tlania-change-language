@@ -18,7 +18,7 @@ function check_database()
 function logo()
 {
   dialog --stdout --sleep 1 --backtitle "$BACKTITLE" \
-         --infobox " O @ @\n @ @ O\n @ O O\n   O\nIssabel" \
+         --infobox " O @ @\n @ @ O\n @ O O\n   O\nTlania" \
         7 11
 }
 
@@ -71,7 +71,7 @@ if [ -f /var/www/db/settings.db ]; then
   mysql -uroot $MYSQLAUTH asterisk -e "REPLACE INTO sipsettings(keyword,data) VALUES('sip_language','$selLang');" &> /dev/null
   mysql -uroot $MYSQLAUTH asterisk -e "REPLACE INTO iaxsettings(keyword,data) VALUES('iax_language','$selLang');" &> /dev/null
   mysql -uroot $MYSQLAUTH asterisk -e "REPLACE INTO pjsipsettings(keyword,data) VALUES('sip_language','$selLang');" &> /dev/null
-  mysql -uroot $MYSQLAUTH asterisk -e "REPLACE INTO issabelpbx_settings(keyword,value,type,defaultval,category,name,description) VALUES('LANGUAGE','$ipbxLang','text','en_EN','GUI Behavior','Language','General Language Setting for IssabelPBX');" &> /dev/null
+  mysql -uroot $MYSQLAUTH asterisk -e "REPLACE INTO tlaniapbx_settings(keyword,value,type,defaultval,category,name,description) VALUES('LANGUAGE','$ipbxLang','text','en_EN','GUI Behavior','Language','General Language Setting for TlaniaPBX');" &> /dev/null
 
   #DAHDI
   DAHDI_CFG="/etc/asterisk/chan_dahdi.conf"
@@ -104,7 +104,7 @@ fi
 fi
 }
 
-# /tmp/ipbx.lang lleva la selección a install_amp e issabel-admin-passwords
+# /tmp/ipbx.lang lleva la selección a install_amp e tlania-admin-passwords
 # (root). /tmp es escribible por todos: solo se confía en un archivo regular propiedad de root que nadie
 # más puede escribir, y se analiza, nunca se carga con source.
 LANGFILE=/tmp/ipbx.lang
@@ -137,7 +137,7 @@ function read_selection() {
 }
 
 # Loads mysql root password
-source /etc/issabel.conf
+source /etc/tlania.conf
 
 if [ -z $mysqlrootpwd ]
 then
@@ -182,7 +182,7 @@ if [ "x$currentLang" != "x" ]; then
     declare langselected_${currentLang}=on
 fi
 
-selLang=$((dialog --backtitle "Issabel" --no-tags \
+selLang=$((dialog --backtitle "Tlania" --no-tags \
 --radiolist "Select PBX language:" 15 40 10 \
  en "English" $langselected_en \
  es "Spanish" $langselected_es \

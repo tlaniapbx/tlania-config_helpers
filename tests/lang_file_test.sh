@@ -1,5 +1,5 @@
 #!/bin/bash
-# issabel-change-language se ejecuta como root y entrega la selección de idioma
+# tlania-change-language se ejecuta como root y entrega la selección de idioma
 # en /tmp/ipbx.lang. Antes hacía "source" de ese archivo, de modo que cualquier usuario local podía
 # plantar uno y ejecutar código como root. Verifica las funciones auxiliares que lo reemplazan.
 set -u
@@ -9,8 +9,8 @@ fails=0
 check() { if eval "$2"; then echo "PASS: $1"; else echo "FAIL: $1"; fails=$((fails+1)); fi; }
 
 # cargar solo las funciones auxiliares
-sed -n '/^LANGFILE=/,/^# Loads mysql root password/p' "$here/issabel-change-language" > "$w/funcs.sh"
-check "script no longer sources the lang file" "! grep -qE 'source[[:space:]]+(/tmp/ipbx.lang|\"?\\\$LANGFILE)' '$here/issabel-change-language'"
+sed -n '/^LANGFILE=/,/^# Loads mysql root password/p' "$here/tlania-change-language" > "$w/funcs.sh"
+check "script no longer sources the lang file" "! grep -qE 'source[[:space:]]+(/tmp/ipbx.lang|\"?\\\$LANGFILE)' '$here/tlania-change-language'"
 . "$w/funcs.sh"
 LANGFILE=$w/ipbx.lang
 

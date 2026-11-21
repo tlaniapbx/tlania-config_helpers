@@ -19,7 +19,7 @@ Modernización (este fork)
 ----
 
 Este fork ([tlaniapbx/config_helpers](https://github.com/tlaniapbx/config_helpers)) es parte
-del port de Issabel a AlmaLinux 10, PHP 8.5 y MariaDB 11.8 (ver
+del port de Tlania a AlmaLinux 10, PHP 8.5 y MariaDB 11.8 (ver
 [tlaniapbx/framework](https://github.com/tlaniapbx/framework)). La rama `main` contiene el
 trabajo, sobre la `main` del original.
 
