@@ -18,10 +18,19 @@ Este módulo contiene scripts de ayuda para configurar algunos aspectos del sist
 Modernización (este fork)
 ----
 
-Este fork ([tlaniapbx/config_helpers](https://github.com/tlaniapbx/config_helpers)) es parte
+Este repositorio ([tlaniapbx/tlania-config_helpers](https://github.com/tlaniapbx/tlania-config_helpers)) es parte
 del port de Tlania a AlmaLinux 10, PHP 8.5 y MariaDB 11.8 (ver
-[tlaniapbx/framework](https://github.com/tlaniapbx/framework)). La rama `main` contiene el
+[tlaniapbx/tlania-framework](https://github.com/tlaniapbx/tlania-framework)). La rama `main` contiene el
 trabajo, sobre la `main` del original.
+
+**Comandos que instala** (como root, con `dialog`):
+
+- `tlania-change-language [es|en|fr|pt_BR|pr]`: idioma de la interfaz web, del panel y de
+  `tlaniaPBX`; sin argumento lo pregunta en un menú.
+- `tlania-change-sip`: elige entre chan_sip y PJSIP para el puerto 5060.
+
+Desde 5.0.0-4 el paquete se llama `tlania-config_helpers` y reemplaza al paquete del nombre
+anterior al actualizar (`Obsoletes`/`Provides`).
 
 **Cambios respecto del original:** el spec RPM se instala en EL10.
 
