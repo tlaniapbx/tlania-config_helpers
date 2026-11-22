@@ -1,0 +1,23 @@
+.TH TLANIA-CHANGE-SIP 8 "November 2026" "tlania-config-helpers" "Tlania administration"
+.SH NAME
+tlania-change-sip \- choose the SIP channel driver that listens on the default SIP port
+.SH SYNOPSIS
+.B tlania-change-sip
+.SH DESCRIPTION
+.B tlania-change-sip
+asks, with a
+.BR dialog (1)
+menu, which SIP channel driver of Asterisk gets the default ports: the selected driver
+(chan_sip or chan_pjsip) listens on 5060 (TLS 5061), the other one on 5066 (TLS 5067);
+chan_sip WebSocket support is enabled only when chan_sip is the default. The ports are stored
+in the tlaniaPBX settings and the PBX is reloaded with
+.BR "amportal a r" .
+It runs as root and reads the MariaDB root password from
+.IR /etc/tlania.conf .
+.SH EXIT STATUS
+0 success (or nothing to do); 1 dialog missing, configuration or database not available;
+2 no driver was selected; 3 the reload failed.
+.SH FILES
+.I /etc/tlania.conf
+.SH SEE ALSO
+.BR tlania-change-language (8)

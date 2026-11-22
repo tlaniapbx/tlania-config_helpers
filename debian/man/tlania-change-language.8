@@ -1,0 +1,43 @@
+.TH TLANIA-CHANGE-LANGUAGE 8 "November 2026" "tlania-config-helpers" "Tlania administration"
+.SH NAME
+tlania-change-language \- set the language of the Tlania web interface and of the PBX
+.SH SYNOPSIS
+.B tlania-change-language
+.RI [ language ]
+.SH DESCRIPTION
+.B tlania-change-language
+sets one language for the Tlania web interface
+.RI ( /var/www/db/settings.db ),
+the SIP, PJSIP and IAX channels, DAHDI
+.RI ( /etc/asterisk/chan_dahdi.conf ),
+tlaniaPBX and, when installed, FOP2; it then reloads the PBX with
+.BR "amportal a r" .
+It runs as root and reads the MariaDB root password from
+.IR /etc/tlania.conf .
+.PP
+Without an argument, a selection saved in
+.I /tmp/ipbx.lang
+by an earlier run is applied (only a regular file owned by root and writable by nobody else
+is trusted); when there is none, a
+.BR dialog (1)
+menu asks for the language and saves the selection there.
+.SH ARGUMENTS
+.TP
+.I language
+One of
+.BR en ,
+.BR es ,
+.BR fr ,
+.B pt_BR
+or
+.B pr
+(Persian). The change is applied without a menu.
+.SH EXIT STATUS
+0 success; 1 invalid language, dialog missing or the database is not reachable; 2 no language
+was selected; 3 the selection file cannot be written or the reload failed.
+.SH FILES
+.I /etc/tlania.conf
+.br
+.I /tmp/ipbx.lang
+.SH SEE ALSO
+.BR tlania-change-sip (8)
