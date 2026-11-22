@@ -40,10 +40,11 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
     steps:
       # without git in the image, checkout downloads a tarball without .git and the tests
-      # that list files with git ls-files find nothing
+      # that list files with git ls-files find nothing; ca-certificates is only a
+      # Recommends of git, and without it the HTTPS fetch fails ("SSL CA cert")
       - run: |
           apt-get -qq update
-          apt-get -y -qq install --no-install-recommends git openssh-client
+          apt-get -y -qq install --no-install-recommends ca-certificates git openssh-client
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: ${{ github.event.repository.name }}
