@@ -19,7 +19,7 @@ Modernización (este fork)
 ----
 
 Este repositorio ([tlaniapbx/tlania-config_helpers](https://github.com/tlaniapbx/tlania-config_helpers)) es parte
-del port de Tlania a AlmaLinux 10, PHP 8.5 y MariaDB 11.8 (ver
+del port de Tlania a Debian 13 (antes AlmaLinux 10), PHP 8.4 y MariaDB 11.8 (ver
 [tlaniapbx/tlania-framework](https://github.com/tlaniapbx/tlania-framework)). La rama `main` contiene el
 trabajo, sobre la `main` del original.
 
@@ -46,16 +46,21 @@ la carga con el stub de una línea de tlania-framework. El contrato completo (cl
 regla de sobrescritura para pruebas y ejemplos) está en [docs/platform-layer.md](docs/platform-layer.md).
 Pruebas: `php tests/platform_layer_test.php` y `sh tests/platform_sh_test.sh`.
 
-Desde 5.0.0-4 el paquete se llama `tlania-config_helpers` y reemplaza al paquete del nombre
-anterior al actualizar (`Obsoletes`/`Provides`).
+**Paquete Debian (rama `debian13`):** el paquete es `tlania-config-helpers` (`debian/`, formato
+`3.0 (native)`, sin scripts de mantenedor). Su versión continúa la numeración del RPM (último
+RPM `5.0.0-4`, primer `.deb` `5.0.0.5`). No declara `Provides`/`Replaces`/`Conflicts` con los
+nombres anteriores. El spec RPM, los árboles `build/` y la CI de EL10 ya no están en esta rama.
 
-**Cambios respecto del original:** el spec RPM se instala en EL10.
+```bash
+# construir (en debian:13, desde la raíz del repositorio)
+apt-get build-dep ./
+dpkg-buildpackage -us -uc -b
+# instalar
+apt-get install ../tlania-config-helpers_*_all.deb
+```
 
-- Las versiones 11.x de MariaDB (por ejemplo `mariadb11.8` en EL10) no proveen los nombres
-  `mariadb` ni `mariadb-server`, así que el spec pide `/usr/bin/mysql` y
-  `(mariadb-server or mariadb-server-any)`.
-- La dependencia de archivo `/bin/cp` se reemplaza por `coreutils`: con usrmerge, dnf no puede
-  resolver `/bin/cp`.
+La CI es `.github/workflows/deb13.yml` (construye el paquete, ejecuta lintian, lo instala y corre
+las pruebas de `tests/`).
 
 Licencia
 ----
