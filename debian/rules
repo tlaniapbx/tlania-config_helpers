@@ -1,7 +1,7 @@
 #!/usr/bin/make -f
 
-# Two shell scripts are shipped: there is nothing to compile, and the repository
-# tests run in CI (.github/ci/deb13.sh), never during the package build.
+# Shell scripts, a PHP class and a data file are shipped: there is nothing to compile,
+# and the repository tests run in CI (.github/ci/deb13.sh), never during the package build.
 
 %:
 	dh $@

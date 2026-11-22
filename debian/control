@@ -9,6 +9,11 @@ Rules-Requires-Root: no
 Package: tlania-config-helpers
 Architecture: all
 Depends: ${misc:Depends}, default-mysql-client, dialog
-Description: Helper scripts for Tlania system configuration
+Description: Helper scripts and platform layer for Tlania system configuration
  Interactive dialog-based helpers shipped with the Tlania PBX
  distribution: change the web GUI language and the SIP settings.
+ .
+ The package also ships the Tlania platform layer: one key=value data
+ file with the service names, paths, users and package names of the
+ platform, read by a PHP class and a POSIX shell library that every
+ Tlania component uses instead of detecting the operating system.

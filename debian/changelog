@@ -1,3 +1,15 @@
+tlania-config-helpers (5.0.0.6) trixie; urgency=medium
+
+  * Ship the Tlania platform layer (T14.1, decision D42), moved from
+    tlania-framework without changes to its API, keys or data:
+    /usr/share/tlania/libs/TlaniaPlatform.class.php (PHP),
+    /usr/share/tlania/platform.sh (POSIX shell twin) and
+    /usr/share/tlania/platform.d/debian13.conf (key=value data, parsed,
+    never sourced), root:root 0644. tlania-framework, tlaniaPBX,
+    tlania-firstboot and every module depend on this package for it.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 02:00:00 +0000
+
 tlania-config-helpers (5.0.0.5) trixie; urgency=medium
 
   * Native Debian package for the Tlania 0.1.0 alpha (phase 13, T13.4

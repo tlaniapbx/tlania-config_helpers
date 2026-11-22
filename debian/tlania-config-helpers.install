@@ -1,2 +1,5 @@
 tlania-change-language usr/bin
 tlania-change-sip usr/bin
+platform/TlaniaPlatform.class.php usr/share/tlania/libs
+platform/platform.sh usr/share/tlania
+platform/platform.d/debian13.conf usr/share/tlania/platform.d

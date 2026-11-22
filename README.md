@@ -29,6 +29,23 @@ trabajo, sobre la `main` del original.
   `tlaniaPBX`; sin argumento lo pregunta en un menú.
 - `tlania-change-sip`: elige entre chan_sip y PJSIP para el puerto 5060.
 
+**Capa de plataforma** (desde 5.0.0.6, decisión D42): el paquete Debian `tlania-config-helpers`
+instala la capa que traduce nombres lógicos (servicios, rutas, usuarios, paquetes) a los valores
+de la plataforma; tlania-framework, tlaniaPBX, tlania-firstboot y cada módulo dependen de él.
+
+| Archivo instalado (root:root 0644) | Origen | Uso |
+|---|---|---|
+| `/usr/share/tlania/platform.d/debian13.conf` | `platform/platform.d/debian13.conf` | datos `clave=valor`; se leen como texto, nunca se hace `source` ni `include` |
+| `/usr/share/tlania/libs/TlaniaPlatform.class.php` | `platform/TlaniaPlatform.class.php` | API PHP: `TlaniaPlatform::get()`, `unit()`, `pkg()`, `has()`, `all()` |
+| `/usr/share/tlania/platform.sh` | `platform/platform.sh` | API de shell POSIX: `platform_get`, `platform_unit`, `platform_pkg_installed`, `platform_pkg_version` |
+
+No hay detección del sistema operativo: el archivo de datos instalado es la plataforma. Como root,
+el cargador rechaza un archivo de datos que no sea de root o que tenga escritura para grupo u
+otros. Los helpers de root cargan la clase solo desde `/usr/share/tlania/libs/`; el código web
+la carga con el stub de una línea de tlania-framework. El contrato completo (claves, API,
+regla de sobrescritura para pruebas y ejemplos) está en [docs/platform-layer.md](docs/platform-layer.md).
+Pruebas: `php tests/platform_layer_test.php` y `sh tests/platform_sh_test.sh`.
+
 Desde 5.0.0-4 el paquete se llama `tlania-config_helpers` y reemplaza al paquete del nombre
 anterior al actualizar (`Obsoletes`/`Provides`).
 

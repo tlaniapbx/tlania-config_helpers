@@ -1,0 +1,3 @@
+# packages the tests need
+php-cli   # tests/platform_layer_test.php
+dash      # tests/platform_sh_test.sh runs under /bin/sh (dash on Debian)
