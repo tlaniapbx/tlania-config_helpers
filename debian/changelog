@@ -1,3 +1,10 @@
+tlania-config-helpers (5.0.0.8) trixie; urgency=medium
+
+  * Platform layer: pkg.RoundCubeMail=roundcube and pkg.hylafax=hylafax-server
+    for the versions panel (Phase 14 G1).
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 23:10:00 +0000
+
 tlania-config-helpers (5.0.0.7) trixie; urgency=medium
 
   * Platform layer: add dir.cyrus_partition, odbc.mariadb_driver_name,
