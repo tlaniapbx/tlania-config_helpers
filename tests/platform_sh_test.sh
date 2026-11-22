@@ -107,5 +107,48 @@ eq "platform_pkg_version of a missing package returns 1" "$rc" 1
 run "$tmp/pkg.conf" platform_pkg_installed '-x' >/dev/null 2>&1; rc=$?
 eq "a package name starting with - is refused (exit 2)" "$rc" 2
 
+# T14 verifier F5: the key is matched as given (no awk escape processing) and must look like a key
+out=$(run "$DATA" platform_get 'unit\056apache' 2>"$tmp/err"); rc=$?
+eq "platform_get 'unit\\056apache' exits 2" "$rc" 2
+eq "platform_get 'unit\\056apache' prints nothing" "$out" ""
+for k in 'a b' 'unit.apache;x' 'a/b' 'é'; do
+    run "$DATA" platform_get "$k" >/dev/null 2>"$tmp/err"; rc=$?
+    [ "$rc" = 2 ] && grep -q 'invalid key' "$tmp/err" && pass "an invalid key is refused: '$k'" || fail "an invalid key is refused: '$k'" "rc=$rc $(cat "$tmp/err")"
+done
+
+# T14 verifier F4: one CR before the newline is the line ending; anything else stays in the value
+printf 'crlf.key=1\r\ncr2.key=1\r\r\nlf.key=1\n' > "$tmp/cr.conf"
+eq "a CRLF line: the CR is the line ending" "$(run "$tmp/cr.conf" platform_get crlf.key)" 1
+eq "a line ending in CR CR LF keeps one CR in the value" "$(run "$tmp/cr.conf" platform_get cr2.key | od -An -c | tr -s ' ')" " 1 \r \n"
+printf 'a=1\n\r\r\n' > "$tmp/crcr.conf"
+run "$tmp/crcr.conf" platform_get a >/dev/null 2>&1; rc=$?
+eq "a line of two CRs is malformed (not blank)" "$rc" 2
+
+# T14 verifier F6: a package name maps to itself only when pkg.NAME is absent from a readable,
+# safe, well-formed data file; any other failure is exit 2
+eq "_platform_pkg_name of an absent key is the name itself" "$(run "$DATA" _platform_pkg_name tlania-security)" tlania-security
+eq "_platform_pkg_name of a mapped name" "$(run "$DATA" _platform_pkg_name tlaniaPBX)" tlaniapbx
+eq "_platform_pkg_name of a name with + (never a key) is the name itself" "$(run "$DATA" _platform_pkg_name libstdc++6)" libstdc++6
+for n in malformed nosuchfile; do
+    out=$(run "$tmp/$n.conf" _platform_pkg_name tlania-security 2>"$tmp/err"); rc=$?
+    eq "_platform_pkg_name with a $n data file exits 2" "$rc" 2
+    eq "_platform_pkg_name with a $n data file prints no name" "$out" ""
+done
+printf 'pkg.empty=\n' > "$tmp/pkgempty.conf"
+run "$tmp/pkgempty.conf" _platform_pkg_name empty >/dev/null 2>&1; rc=$?
+eq "_platform_pkg_name of an empty pkg.NAME exits 2" "$rc" 2
+
+# T14 verifier F1: as root only the installed data file is read; TLANIA_PLATFORM_FILE is ignored
+# (the euid is faked through _platform_data_file; the root run below proves it for real)
+eq "_platform_data_file for euid 0 ignores TLANIA_PLATFORM_FILE" \
+    "$(TLANIA_PLATFORM_FILE=$tmp/other.conf sh -c '. "$0"; _platform_data_file 0' "$PSH")" /usr/share/tlania/platform.d/debian13.conf
+eq "_platform_data_file for another euid honours TLANIA_PLATFORM_FILE" \
+    "$(TLANIA_PLATFORM_FILE=$tmp/other.conf sh -c '. "$0"; _platform_data_file 1000' "$PSH")" "$tmp/other.conf"
+eq "_platform_data_file without TLANIA_PLATFORM_FILE is the installed file" \
+    "$(env -u TLANIA_PLATFORM_FILE sh -c '. "$0"; _platform_data_file 1000' "$PSH")" /usr/share/tlania/platform.d/debian13.conf
+eq "PLATFORM_DEFAULT_FILE from the environment changes nothing" \
+    "$(PLATFORM_DEFAULT_FILE=$tmp/other.conf sh -c '. "$0"; _platform_data_file 0' "$PSH")" /usr/share/tlania/platform.d/debian13.conf
+# the root cases (TLANIA_PLATFORM_FILE ignored, one descriptor) are in platform_sh_root_test.sh
+
 echo
 [ $fails -eq 0 ] && echo "all checks passed" || { echo "$fails check(s) failed"; exit 1; }

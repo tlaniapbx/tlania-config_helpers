@@ -20,9 +20,10 @@ No hay detección del sistema operativo: el archivo de datos instalado *es* la p
 
 - Líneas `clave=valor`; comentarios con `#` al inicio de la línea (se admiten espacios antes); líneas en blanco.
 - Clave y valor se recortan de espacios y tabuladores; el valor puede contener `=` y `#`.
+- Fin de línea: la línea termina en `\n`; un único `\r` justo antes del `\n` es parte del fin de línea (CRLF) y se quita. Cualquier otro `\r` es dato: `a=1\r\r\n` da el valor `1\r`, y una línea `\r\r` no está en blanco (es una línea sin `=`, error). PHP, shell y el lector de Python de tlania-endpointconfig2 aplican la misma regla (fixture `tests/fixtures/platform.d/parser.conf`, línea `cr.key`).
 - Sin comillas ni expansión. El archivo se *lee como texto*: nunca se hace `include`, `require`, `source` ni `eval` de él.
 - Son errores: una línea sin `=`, una clave fuera de `[A-Za-z0-9_.-]`, una clave repetida.
-- Cuando el proceso corre con uid efectivo 0, el cargador rechaza un archivo que no sea de root o que tenga escritura para grupo u otros.
+- Cuando el proceso corre con uid efectivo 0, el cargador rechaza un archivo que no sea de root o que tenga escritura para grupo u otros. La comprobación se hace sobre el descriptor abierto, el mismo que se lee (PHP: `fstat`; shell: `exec 3<` y `/dev/fd/3`), de modo que el archivo no se puede cambiar entre la comprobación y la lectura.
 
 ## API
 
@@ -32,8 +33,8 @@ PHP (`TlaniaPlatform`):
 |---|---|
 | `TlaniaPlatform::get($key)` | valor (string); `RuntimeException` que nombra la clave si es desconocida o vacía, o si el archivo no se puede leer |
 | `TlaniaPlatform::unit($name)` | `get("unit.$name")` + `.service` |
-| `TlaniaPlatform::pkg($name)` | `get("pkg.$name")` si existe; si no, `$name` (identidad) |
-| `TlaniaPlatform::has($key)` | `TRUE` si la clave existe y no está vacía |
+| `TlaniaPlatform::pkg($name)` | `get("pkg.$name")` si existe; `$name` (identidad) solo si la clave falta en un archivo legible, seguro y bien formado; archivo ilegible, inseguro o mal formado, o `pkg.$name` vacío: `RuntimeException` |
+| `TlaniaPlatform::has($key)` | `TRUE` si la clave existe y no está vacía; `FALSE` si falta o está vacía; archivo ilegible, inseguro o mal formado: `RuntimeException` |
 | `TlaniaPlatform::all()` | todas las claves con las sobrescrituras aplicadas |
 | `TlaniaPlatform::parseFile($path, $euid = NULL)` | uso de pruebas: analiza un archivo aplicando la regla de root al `$euid` indicado |
 
@@ -41,9 +42,9 @@ Shell (`. /usr/share/tlania/platform.sh`, POSIX/dash):
 
 | Función | Resultado |
 |---|---|
-| `platform_get KEY` | imprime el valor; clave desconocida o vacía, archivo ilegible, inseguro o mal formado: mensaje en stderr que nombra la clave y estado de salida 2 |
+| `platform_get KEY` | imprime el valor; clave fuera de `[A-Za-z0-9_.-]+` (la misma `KEY_PATTERN` de PHP), desconocida o vacía, archivo ilegible, inseguro o mal formado: mensaje en stderr que nombra la clave y estado de salida 2. La clave se compara tal cual, sin procesar escapes (`platform_get 'a\056b'` es una clave inválida, no `a.b`) |
 | `platform_unit NAME` | `platform_get unit.NAME` + `.service` |
-| `platform_pkg_installed NAME` | estado 0 si el paquete (`pkg.NAME`, o `NAME`) está instalado según `bin.pkg_query` (`dpkg-query -W -f='${db:Status-Status}'`); 1 si no; 2 si el nombre es inválido |
+| `platform_pkg_installed NAME` | estado 0 si el paquete (`pkg.NAME`, o `NAME` solo si la clave falta en un archivo legible, seguro y bien formado) está instalado según `bin.pkg_query` (`dpkg-query -W -f='${db:Status-Status}'`); 1 si no; 2 si el nombre es inválido o el archivo de datos no se puede usar |
 | `platform_pkg_version NAME` | imprime la versión instalada; estado 1 si no está instalado |
 | `platform_file_ok FILE EUID` | uso interno y de pruebas: aplica la regla de root con un uid dado |
 
@@ -52,7 +53,7 @@ Ambos analizadores aceptan exactamente los mismos archivos (lo comprueban `tests
 ## Regla de sobrescritura (solo pruebas)
 
 - PHP: `$GLOBALS['TLANIA_PLATFORM']` (array `clave => valor`) gana por clave; `$GLOBALS['TLANIA_PLATFORM_FILE']` cambia el archivo de datos. La clase no lee ninguna variable de entorno.
-- Shell: `TLANIA_PLATFORM_FILE` cambia el archivo de datos. `tlania-service` la descarta cuando corre como root, y ninguna regla de sudoers la conserva (`env_reset` de sudo la elimina).
+- Shell: `TLANIA_PLATFORM_FILE` cambia el archivo de datos solo cuando el uid efectivo no es 0. Como root, `platform.sh` la ignora y lee únicamente el archivo instalado, sea cual sea el helper que la carga (`tlania-service`, `hardware_detector`, `tlania_migration.sh`, `tlania_migration_fpbx.sh`...); además ninguna regla de sudoers la conserva (`env_reset` de sudo la elimina). `PLATFORM_DEFAULT_FILE` se asigna al cargar `platform.sh`: el entorno no la cambia; solo el script que hace `source` puede reasignarla (las pruebas de root, `tests/platform_sh_root_test.sh`, sustituyen así el archivo instalado).
 - Las sobrescrituras propias de cada helper (`$GLOBALS['TLANIA_PRIV_PATHS']`, funciones `*_path()`, variables de entorno de los scripts de correo) mantienen la primera prioridad; la capa solo reemplaza el valor por defecto que hoy está escrito en el código.
 
 ## Claves

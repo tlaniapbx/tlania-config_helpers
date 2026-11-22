@@ -140,10 +140,17 @@ $GLOBALS['TLANIA_PLATFORM_FILE'] = $parserFixture;
 $fx = TlaniaPlatform::all();
 $fxWant = array('plain.key' => 'value', 'spaced.key' => 'value with spaces',
     'eq.key' => 'a=b=c', 'trail.key' => 'trailing', 'hash.key' => 'not#a comment',
-    'indented.key' => 'indented');
+    'indented.key' => 'indented', 'cr.key' => "1\r");
 check('PHP parses the parser fixture as specified', $fx === $fxWant, json_encode($fx));
 $shFx = sh_dump($sh, $parserFixture, array_keys($fxWant));
 check('shell parses the parser fixture to the same pairs', $shFx === $fx, json_encode($shFx));
+// T14 verifier F4: one CR before the newline is the line ending; a second CR stays in the value
+foreach ($fxWant as $k => $v) {
+    check("parser fixture key $k: PHP and shell agree", isset($shFx[$k]) && isset($fx[$k]) && $shFx[$k] === $fx[$k],
+        json_encode(array('php' => isset($fx[$k]) ? $fx[$k] : NULL, 'sh' => isset($shFx[$k]) ? $shFx[$k] : NULL)));
+}
+check('a line ending in CR CR LF keeps one CR (PHP)', TlaniaPlatform::parseText("a=1\r\r\nb=2\r\n") === array('a' => "1\r", 'b' => '2'));
+check('a line of two CRs is malformed, not blank (PHP)', throws(function () { TlaniaPlatform::parseText("a=1\n\r\r\n"); }, 'malformed'));
 
 /* ------------------------------------------------------------------ errors name the key */
 $GLOBALS['TLANIA_PLATFORM_FILE'] = $data;
@@ -165,6 +172,28 @@ foreach (array('malformed' => "no equals sign here\n", 'badkey' => "bad key=x\n"
 $GLOBALS['TLANIA_PLATFORM_FILE'] = "$scratch/does-not-exist.conf";
 check('a missing data file throws naming the key',
     throws(function () { TlaniaPlatform::get('unit.apache'); }, 'unit.apache'));
+
+/* T14 verifier F6: pkg() is the identity only when pkg.<name> is absent from a readable, safe,
+   well-formed file; has() is FALSE only for an absent or empty key; a file error throws. */
+file_put_contents("$scratch/pkgempty.conf", "pkg.empty=\nunit.full=x\n");
+foreach (array('malformed' => "$scratch/malformed.conf", 'missing' => "$scratch/does-not-exist.conf") as $what => $f) {
+    $GLOBALS['TLANIA_PLATFORM_FILE'] = $f;
+    check("pkg() of an unmapped name with a $what file throws",
+        throws(function () { TlaniaPlatform::pkg('tlania-security'); }, 'pkg.tlania-security'));
+    check("pkg() of a mapped name with a $what file throws",
+        throws(function () { TlaniaPlatform::pkg('tlaniaPBX'); }, 'pkg.tlaniaPBX'));
+    check("has() with a $what file throws", throws(function () { TlaniaPlatform::has('unit.apache'); }, 'unit.apache'));
+}
+$GLOBALS['TLANIA_PLATFORM_FILE'] = "$scratch/pkgempty.conf";
+check('pkg() of an empty pkg.<name> throws', throws(function () { TlaniaPlatform::pkg('empty'); }, 'pkg.empty'));
+check('has() of an empty key is still FALSE', TlaniaPlatform::has('pkg.empty') === FALSE);
+check('pkg() of an absent key is still the identity', TlaniaPlatform::pkg('other') === 'other');
+$GLOBALS['TLANIA_PLATFORM_FILE'] = "$scratch/does-not-exist.conf";
+$GLOBALS['TLANIA_PLATFORM'] = array('pkg.foo' => 'foo-pkg', 'unit.x' => 'y');
+check('pkg() of an overridden key needs no data file', TlaniaPlatform::pkg('foo') === 'foo-pkg');
+check('has() of an overridden key needs no data file', TlaniaPlatform::has('unit.x') === TRUE);
+unset($GLOBALS['TLANIA_PLATFORM']);
+$GLOBALS['TLANIA_PLATFORM_FILE'] = $data;
 
 /* ------------------------------------------------------------------ root ownership rule */
 $me = function_exists('posix_geteuid') ? posix_geteuid() : 1000;

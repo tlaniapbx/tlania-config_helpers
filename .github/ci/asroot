@@ -1,0 +1,1 @@
+tests/platform_sh_root_test.sh   # as root: TLANIA_PLATFORM_FILE ignored, one-descriptor read, unsafe installed file

@@ -1,3 +1,19 @@
+tlania-config-helpers (5.0.0.10) trixie; urgency=medium
+
+  * Platform layer (Phase 14 verifier findings):
+    - platform.sh: as root TLANIA_PLATFORM_FILE is ignored and only the
+      installed data file is read, checked and read through one open
+      descriptor (no swap between the check and the read).
+    - platform.sh: platform_get validates the key against [A-Za-z0-9_.-]+
+      and passes it to awk through the environment (no escape processing).
+    - One CR right before the newline is the line ending; any other CR is
+      data (PHP now agrees with the shell and Python readers).
+    - pkg(), has() and the shell package-name map return the identity or
+      FALSE only when the key is absent from a readable, safe, well-formed
+      file; a file error throws (PHP) or exits 2 (shell).
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 05:40:00 +0000
+
 tlania-config-helpers (5.0.0.9) trixie; urgency=medium
 
   * Platform layer: file.apache_ssl_vhost points at Tlania's own SSL vhost

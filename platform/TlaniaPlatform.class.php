@@ -5,7 +5,8 @@
  * data file is the platform.
  *
  * Data file: /usr/share/tlania/platform.d/debian13.conf, lines "key=value", "#" comments,
- * blank lines; no quoting, no expansion; key and value are trimmed; a value may contain "=".
+ * blank lines; no quoting, no expansion; key and value are trimmed of blanks and tabs; a value
+ * may contain "="; one CR right before the newline is the line ending, any other CR is data.
  * The file is parsed, never included, sourced or evaluated. The shell twin is
  * /usr/share/tlania/platform.sh and accepts exactly the same files.
  *
@@ -41,11 +42,7 @@ final class TlaniaPlatform
             if ($v === '') throw new RuntimeException("Tlania platform key '$key' is empty (override)");
             return $v;
         }
-        try {
-            $map = self::fileMap();
-        } catch (RuntimeException $e) {
-            throw new RuntimeException("Tlania platform key '$key' cannot be read: ".$e->getMessage(), 0, $e);
-        }
+        $map = self::fileMapFor($key);
         if (!array_key_exists($key, $map))
             throw new RuntimeException("Tlania platform key '$key' is unknown (".self::dataFile().")");
         if ($map[$key] === '')
@@ -59,21 +56,31 @@ final class TlaniaPlatform
         return self::get("unit.$name").'.service';
     }
 
-    /** Package name of a logical package name: pkg.<name> when present, else the name itself. */
+    /**
+     * Package name of a logical package name: pkg.<name> when present, the name itself when the
+     * key is absent from a readable, safe, well-formed data file. An unreadable, unsafe or
+     * malformed file, or an empty pkg.<name>, throws RuntimeException.
+     */
     public static function pkg($name)
     {
-        return self::has("pkg.$name") ? self::get("pkg.$name") : (string)$name;
+        $name = (string)$name;
+        $key = "pkg.$name";
+        if (!array_key_exists($key, self::overrides()) && !array_key_exists($key, self::fileMapFor($key)))
+            return $name;
+        return self::get($key);
     }
 
-    /** TRUE when the key resolves to a non-empty value. */
+    /**
+     * TRUE when the key resolves to a non-empty value, FALSE when it is absent or empty. An
+     * unreadable, unsafe or malformed data file throws RuntimeException.
+     */
     public static function has($key)
     {
-        try {
-            self::get($key);
-            return TRUE;
-        } catch (RuntimeException $e) {
-            return FALSE;
-        }
+        $key = (string)$key;
+        $override = self::overrides();
+        if (array_key_exists($key, $override)) return (string)$override[$key] !== '';
+        $map = self::fileMapFor($key);
+        return array_key_exists($key, $map) && $map[$key] !== '';
     }
 
     /** Every key of the data file, with the overrides applied. */
@@ -119,7 +126,8 @@ final class TlaniaPlatform
     {
         $map = array();
         foreach (preg_split('/\n/', (string)$text) as $i => $line) {
-            $line = rtrim($line, "\r");
+            // one CR right before the newline is the line ending (CRLF); any other CR is data
+            if (substr($line, -1) === "\r") $line = substr($line, 0, -1);
             $t = trim($line, " \t");
             if ($t === '' || $t[0] === '#') continue;
             $p = strpos($line, '=');
@@ -152,6 +160,16 @@ final class TlaniaPlatform
     {
         // without posix the strict (root) rule applies
         return function_exists('posix_geteuid') ? posix_geteuid() : 0;
+    }
+
+    /** fileMap(), with a file error rethrown naming the key that needed it */
+    private static function fileMapFor($key)
+    {
+        try {
+            return self::fileMap();
+        } catch (RuntimeException $e) {
+            throw new RuntimeException("Tlania platform key '$key' cannot be read: ".$e->getMessage(), 0, $e);
+        }
     }
 
     private static function fileMap()
