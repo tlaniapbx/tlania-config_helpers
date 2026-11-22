@@ -1,3 +1,11 @@
+tlania-config-helpers (5.0.0.7) trixie; urgency=medium
+
+  * Platform layer: add dir.cyrus_partition, odbc.mariadb_driver_name,
+    bin.cyr_quota and bin.cyr_expire (measured on trixie), requested by
+    the tlania-system and tlaniaPBX ports.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 22:30:00 +0000
+
 tlania-config-helpers (5.0.0.6) trixie; urgency=medium
 
   * Ship the Tlania platform layer (T14.1, decision D42), moved from
