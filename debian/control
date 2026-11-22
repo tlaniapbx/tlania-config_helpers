@@ -1,0 +1,14 @@
+Source: tlania-config-helpers
+Section: admin
+Priority: optional
+Maintainer: Evert Daniel Romero Garrido <taniapbx@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+
+Package: tlania-config-helpers
+Architecture: all
+Depends: ${misc:Depends}, default-mysql-client, dialog
+Description: Helper scripts for Tlania system configuration
+ Interactive dialog-based helpers shipped with the Tlania PBX
+ distribution: change the web GUI language and the SIP settings.

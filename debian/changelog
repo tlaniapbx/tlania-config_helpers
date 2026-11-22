@@ -1,0 +1,9 @@
+tlania-config-helpers (5.0.0.5) trixie; urgency=medium
+
+  * Native Debian package for the Tlania 0.1.0 alpha (phase 13, T13.4
+    pilot): ships /usr/bin/tlania-change-language and
+    /usr/bin/tlania-change-sip, the same payload as the frozen RPM
+    line (decisions D24, D41). Version 5.0.0.5 continues the RPM
+    numbering (last RPM: 5.0.0-4), as D24 requires.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 18:00:00 +0000
