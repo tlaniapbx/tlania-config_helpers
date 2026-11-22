@@ -1,3 +1,11 @@
+tlania-config-helpers (5.0.0.9) trixie; urgency=medium
+
+  * Platform layer: file.apache_ssl_vhost points at Tlania's own SSL vhost
+    (sites-available/tlania-ssl.conf; default-ssl.conf belongs to apache2,
+    D26); new group.tls_key=ssl-cert.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 00:10:00 +0000
+
 tlania-config-helpers (5.0.0.8) trixie; urgency=medium
 
   * Platform layer: pkg.RoundCubeMail=roundcube and pkg.hylafax=hylafax-server
