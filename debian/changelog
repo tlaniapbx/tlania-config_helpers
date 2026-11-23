@@ -1,3 +1,12 @@
+tlania-config-helpers (5.0.0.11) trixie; urgency=medium
+
+  * tlania-change-language: the dialog proposes Spanish (the voice of Tania,
+    default language of Tlania, T15.7) when no language is set, and the
+    language in TLANIA_DEFAULT_LANGUAGE (first boot passes es) over the
+    current one; English stays selectable.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 18:00:00 -0600
+
 tlania-config-helpers (5.0.0.10) trixie; urgency=medium
 
   * Platform layer (Phase 14 verifier findings):

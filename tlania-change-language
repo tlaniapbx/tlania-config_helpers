@@ -136,6 +136,18 @@ function read_selection() {
     done < "$LANGFILE"
 }
 
+# Idioma preseleccionado en el diálogo: el de TLANIA_DEFAULT_LANGUAGE (primer arranque), si no el
+# idioma actual de la interfaz, si no español (voz de Tania, idioma por defecto de Tlania).
+function proposed_language() {
+    local l=${proposeLang:-${currentLang:-es}}
+    case "$l" in
+        en|es|pt_BR|fr|pr) echo "$l" ;;
+        br) echo pt_BR ;;
+        fa) echo pr ;;
+        *) echo es ;;
+    esac
+}
+
 # Loads mysql root password
 source /etc/tlania.conf
 
@@ -149,6 +161,11 @@ fi
 
 
 # Inicio de la sección MAIN
+
+# TLANIA_DEFAULT_LANGUAGE: el idioma que el diálogo propone (tlania-admin-passwords --init
+# pasa "es" en el primer arranque); sin ella se propone el idioma actual. Una variable y no
+# un argumento: una versión anterior de este script la ignora en lugar de fallar.
+proposeLang=${TLANIA_DEFAULT_LANGUAGE:-}
 
 if [ $# -eq 0 ];
 then
@@ -171,16 +188,18 @@ else
     currentLang=""
 fi
 
-langselected_en=on
+langselected_en=off
 langselected_es=off
 langselected_br=off
 langselected_fr=off
 langselected_fa=off
-
-if [ "x$currentLang" != "x" ]; then
-    langselected_en=off
-    declare langselected_${currentLang}=on
-fi
+case "$(proposed_language)" in
+    en) langselected_en=on ;;
+    pt_BR) langselected_br=on ;;
+    fr) langselected_fr=on ;;
+    pr) langselected_fa=on ;;
+    *) langselected_es=on ;;
+esac
 
 selLang=$((dialog --backtitle "Tlania" --no-tags \
 --radiolist "Select PBX language:" 15 40 10 \

@@ -36,5 +36,20 @@ webLang=; ipbxLang=
 read_selection
 check "round trip keeps the values" "[ \"\$webLang\" = es ] && [ \"\$ipbxLang\" = es_ES ]"
 
+# idioma que propone el diálogo (T15.7): español por defecto, el actual si existe,
+# el de TLANIA_DEFAULT_LANGUAGE (primer arranque) por encima de ambos
+proposeLang=; currentLang=
+check "no current language: Spanish is proposed" "[ \"\$(proposed_language)\" = es ]"
+currentLang=en
+check "current language en is proposed again" "[ \"\$(proposed_language)\" = en ]"
+currentLang=br
+check "current GUI language br maps to pt_BR" "[ \"\$(proposed_language)\" = pt_BR ]"
+currentLang=de
+check "a language not in the dialog falls back to es" "[ \"\$(proposed_language)\" = es ]"
+currentLang=en; proposeLang=es
+check "first boot default es wins over the current en" "[ \"\$(proposed_language)\" = es ]"
+check "script reads TLANIA_DEFAULT_LANGUAGE" "grep -q 'proposeLang=\\\${TLANIA_DEFAULT_LANGUAGE:-}' '$here/tlania-change-language'"
+check "English is still offered in the dialog" "grep -q ' en \"English\" ' '$here/tlania-change-language'"
+
 [ $fails -eq 0 ] && echo "ALL PASS" || echo "$fails FAILED"
 exit $fails
