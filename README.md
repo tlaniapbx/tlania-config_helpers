@@ -1,66 +1,74 @@
-```
-  ___               _          _ 
- |_ _|___ ___  __ _| |__   ___| |
-  | |/ __/ __|/ _` | '_ \ / _ \ |
-  | |\__ \__ \ (_| | |_) |  __/ |
- |___|___/___/\__,_|_.__/ \___|_|
-```
+<p align="center">
+  <img src="docs/images/tlania-logo.webp" alt="Logotipo oficial de Tlania: Tania junto al emblema de la T, la pirámide y la serpiente emplumada" width="360">
+</p>
 
-Tlania es una distribución y una interfaz gráfica de código abierto para sistemas de comunicaciones unificadas, basada en [Issabel](https://www.issabel.org/ "Sitio de Issabel").
+<h1 align="center">Config Helpers de Tlania</h1>
 
-Usa como núcleo el software de PBX de código abierto [Asterisk©](http://www.asterisk.org/ "Página de Asterisk").
+<p align="center">
+  <strong>Herramientas de apoyo para ajustar la central sin complicaciones.</strong><br>
+  Parte de <strong>Tlania</strong> · Basado en <strong>Issabel 5</strong> · Software libre<br>
+  <strong>Versión 0.1.0-alpha.2 (alfa)</strong>
+</p>
 
-Config Helpers
-----
+> **Versión alfa.** Tlania está en su primera etapa pública de pruebas: ya funciona de punta a
+> punta, pero todavía puede cambiar y tener errores. Recomendamos probarla en equipos de prueba
+> y no en una central que esté dando servicio. Los comentarios y reportes de errores son
+> bienvenidos.
 
-Este módulo contiene scripts de ayuda para configurar algunos aspectos del sistema.
+<p align="center">
+  <img src="docs/images/cenefa-greca-escalonada-01.webp" alt="" width="820">
+</p>
 
-Modernización (este fork)
-----
+## ¿Qué es?
 
-Este repositorio ([tlaniapbx/tlania-config_helpers](https://github.com/tlaniapbx/tlania-config_helpers)) es parte
-del port de Tlania a Debian 13 (antes AlmaLinux 10), PHP 8.4 y MariaDB 11.8 (ver
-[tlaniapbx/tlania-framework](https://github.com/tlaniapbx/tlania-framework)). La rama `main` contiene el
-trabajo, sobre la `main` del original.
+**Config Helpers** agrupa pequeñas herramientas que ayudan a configurar Tlania y una base común
+que usan los demás componentes para saber dónde está cada cosa en el sistema.
 
-**Comandos que instala** (como root, con `dialog`):
+## ¿Qué permite hacer?
 
-- `tlania-change-language [es|en|fr|pt_BR|pr]`: idioma de la interfaz web, del panel y de
-  `tlaniaPBX`; sin argumento lo pregunta en un menú.
-- `tlania-change-sip`: elige entre chan_sip y PJSIP para el puerto 5060.
+- **Cambiar el idioma** de la consola web, del panel y de los mensajes de la central
+  (español, inglés, francés y portugués) desde un menú sencillo.
+- **Elegir la tecnología SIP** con la que la central atiende a los teléfonos.
+- **Base común para todo Tlania:** los demás componentes le preguntan por los servicios,
+  rutas y usuarios del sistema, así todos trabajan de la misma manera.
 
-**Capa de plataforma** (desde 5.0.0.6, decisión D42): el paquete Debian `tlania-config-helpers`
-instala la capa que traduce nombres lógicos (servicios, rutas, usuarios, paquetes) a los valores
-de la plataforma; tlania-framework, tlaniaPBX, tlania-firstboot y cada módulo dependen de él.
+## Dentro de Tlania
 
-| Archivo instalado (root:root 0644) | Origen | Uso |
-|---|---|---|
-| `/usr/share/tlania/platform.d/debian13.conf` | `platform/platform.d/debian13.conf` | datos `clave=valor`; se leen como texto, nunca se hace `source` ni `include` |
-| `/usr/share/tlania/libs/TlaniaPlatform.class.php` | `platform/TlaniaPlatform.class.php` | API PHP: `TlaniaPlatform::get()`, `unit()`, `pkg()`, `has()`, `all()` |
-| `/usr/share/tlania/platform.sh` | `platform/platform.sh` | API de shell POSIX: `platform_get`, `platform_unit`, `platform_pkg_installed`, `platform_pkg_version` |
+Se instala con cualquier sistema Tlania: la consola web, la central y cada módulo dependen de él.
 
-No hay detección del sistema operativo: el archivo de datos instalado es la plataforma. Como root,
-el cargador rechaza un archivo de datos que no sea de root o que tenga escritura para grupo u
-otros. Los helpers de root cargan la clase solo desde `/usr/share/tlania/libs/`; el código web
-la carga con el stub de una línea de tlania-framework. El contrato completo (claves, API,
-regla de sobrescritura para pruebas y ejemplos) está en [docs/platform-layer.md](docs/platform-layer.md).
-Pruebas: `php tests/platform_layer_test.php` y `sh tests/platform_sh_test.sh`.
+Como todo Tlania, habla español de México de serie: los mensajes de voz que escuchan quienes
+llaman los pone **Tania**, la mascota del proyecto (ver [tlania-sounds-es-mx](https://github.com/tlaniapbx/tlania-sounds-es-mx)).
 
-**Paquete Debian (rama `debian13`):** el paquete es `tlania-config-helpers` (`debian/`, formato
-`3.0 (native)`, sin scripts de mantenedor). Su versión continúa la numeración del RPM (último
-RPM `5.0.0-4`, primer `.deb` `5.0.0.5`). No declara `Provides`/`Replaces`/`Conflicts` con los
-nombres anteriores. El spec RPM, los árboles `build/` y la CI de EL10 ya no están en esta rama.
+## Cómo obtenerlo
 
-```bash
-# construir (en debian:13, desde la raíz del repositorio)
-apt-get build-dep ./
-dpkg-buildpackage -us -uc -b
-# instalar
-apt-get install ../tlania-config-helpers_*_all.deb
-```
+Viene incluido en Tlania. Se instala con la **imagen de instalación (ISO)** o con la
+**instalación por red** sobre un Debian 13 recién instalado; las instrucciones, descargas y el
+manual del usuario están en [tlania-distro](https://github.com/tlaniapbx/tlania-distro). Una vez instalado se administra desde el
+navegador y se mantiene al día con las actualizaciones del sistema.
 
-La CI es `.github/workflows/deb13.yml` (construye el paquete, ejecuta lintian, lo instala y corre
-las pruebas de `tests/`).
+## Sobre qué funciona
+
+Tlania usa una base moderna y con soporte a largo plazo: **Debian 13**, **Asterisk 24 LTS**,
+**PHP 8.4** y **MariaDB**.
+
+Tlania sigue [Versionado Semántico](https://semver.org/lang/es/): la versión actual es una alfa
+y **1.0.0** será la primera estable; los detalles están en el README de
+[tlania-distro](https://github.com/tlaniapbx/tlania-distro#versiones).
+
+## Basado en Issabel 5
+
+Este componente continúa el trabajo de **Issabel 5**. Se conservan las licencias y los avisos
+de autoría del software original; el proyecto se renovó para una plataforma actual y lleva
+ahora el nombre de Tlania.
+
+## El proyecto Tlania
+
+Config Helpers de Tlania es una de las piezas del proyecto, que vive en [github.com/tlaniapbx](https://github.com/tlaniapbx): la consola
+web ([tlaniaPBX](https://github.com/tlaniapbx/tlaniaPBX)), los módulos (reportes, seguridad, correo, sistema y más), el motor de
+telefonía, las voces de Tania y la distribución completa con su instalador y su manual
+([tlania-distro](https://github.com/tlaniapbx/tlania-distro)).
+
+**Para desarrolladores:** la guía para contribuir está en [CONTRIBUTING.md](CONTRIBUTING.md) y la documentación técnica en [docs/](docs/).
 
 Licencia
 ----
@@ -81,9 +89,28 @@ GPLv2 o posterior. Texto oficial del aviso de licencia:
 >along with this program; if not, write to the Free Software
 >Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-Créditos y licencia
+Ver también `LICENSE`, `NOTICE` y las cabeceras de cada archivo.
+
+Los componentes de terceros incluidos conservan su propia licencia; la lista completa, con
+sus versiones y licencias, está en `THIRD_PARTY.md`.
+
+Aviso sobre terceros
 ----
 
-Tlania está basada en [Issabel](https://www.issabel.org/) y es software de código abierto. Este repositorio conserva las licencias y los avisos de copyright del software original (ver el archivo `LICENSE`, la etiqueta `License` del paquete y las cabeceras de cada archivo).
+Todos los nombres de productos y empresas son marcas comerciales™ o marcas registradas® de sus
+respectivos titulares; su uso no implica afiliación ni respaldo. ASTERISK y DAHDI son marcas
+registradas de Digium, Inc.
 
-La modernización de esta versión (AlmaLinux 10, PHP 8.5, Asterisk 24 y MariaDB 11.8) fue realizada por **Evert Daniel Romero Garrido** ([taniapbx@gmail.com](mailto:taniapbx@gmail.com)).
+Créditos
+----
+
+Tlania está basada en [Issabel 5](https://www.issabel.org/) y es software de código abierto.
+Este repositorio conserva las licencias y los avisos de copyright del software original.
+
+Tlania es desarrollada por **Evert Daniel Romero Garrido**
+([taniapbx@gmail.com](mailto:taniapbx@gmail.com)).
+
+Para agilizar su construcción, el proyecto se apoyó en **Claude Opus 5.5** a través de
+**Claude Code**, como asistente en: la actualización del código, la adaptación a la plataforma
+actual, el empaquetado, las pruebas automáticas, la revisión de seguridad, el instalador, la
+migración desde Issabel 5 y la documentación.
