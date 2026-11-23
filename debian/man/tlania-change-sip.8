@@ -1,23 +1,44 @@
 .TH TLANIA-CHANGE-SIP 8 "November 2026" "tlania-config-helpers" "Tlania administration"
 .SH NAME
-tlania-change-sip \- choose the SIP channel driver that listens on the default SIP port
+tlania-change-sip \- give chan_pjsip the default SIP ports
 .SH SYNOPSIS
 .B tlania-change-sip
 .SH DESCRIPTION
 .B tlania-change-sip
-asks, with a
-.BR dialog (1)
-menu, which SIP channel driver of Asterisk gets the default ports: the selected driver
-(chan_sip or chan_pjsip) listens on 5060 (TLS 5061), the other one on 5066 (TLS 5067);
-chan_sip WebSocket support is enabled only when chan_sip is the default. The ports are stored
-in the tlaniaPBX settings and the PBX is reloaded with
+gives the PJSIP channel driver of Asterisk (chan_pjsip) the default SIP ports: 5060, and 5061
+for TLS.
+Asterisk 22 and 24 have no chan_sip, so PJSIP is the only driver and the command asks
+nothing.
+The chan_sip settings of tlaniaPBX keep the secondary ports 5066 and 5067 with WebSocket
+support disabled, so the two settings never collide.
+The ports are stored in the tlaniaPBX settings and the PBX is reloaded with
 .BR "amportal a r" .
+While the reload runs, a short
+.BR dialog (1)
+information box shows the Tlania logo.
+.PP
 It runs as root and reads the MariaDB root password from
 .IR /etc/tlania.conf .
+First boot runs it through
+.BR "tlania-admin-passwords \-\-init" .
+On Asterisk 11 it changes nothing.
 .SH EXIT STATUS
-0 success (or nothing to do); 1 dialog missing, configuration or database not available;
-2 no driver was selected; 3 the reload failed.
-.SH FILES
+.TP
+.B 0
+Success, or Asterisk 11 (nothing to do).
+.TP
+.B 1
+.BR dialog (1)
+is missing,
 .I /etc/tlania.conf
+has no MariaDB root password, or the database is not available.
+.TP
+.B 3
+The reload failed.
+.SH FILES
+.TP
+.I /etc/tlania.conf
+MariaDB root password
+.RB ( mysqlrootpwd ).
 .SH SEE ALSO
 .BR tlania-change-language (8)
