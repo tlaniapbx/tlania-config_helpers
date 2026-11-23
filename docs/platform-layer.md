@@ -14,7 +14,7 @@ Esta nota es el contrato que consumen los helpers y módulos de Tlania que depen
 
 La ruta de cada archivo con `dh_install` está en `debian/tlania-config-helpers.install`; los modos y el dueño root:root son los que aplica `dh_fixperms` por defecto.
 
-No hay detección del sistema operativo: el archivo de datos instalado *es* la plataforma. `debian13.conf` es el único archivo que se distribuye; `tests/fixtures/platform.d/test-el10.conf` (mismas claves, valores de EL10) existe solo para las pruebas (T14.8).
+No hay detección del sistema operativo: el archivo de datos instalado *es* la plataforma. `debian13.conf` es el único archivo que se distribuye; el fixture de `tests/fixtures/platform.d/` (mismas claves, otros valores) existe solo para las pruebas y demuestra que ningún consumidor depende de un literal (T14.8).
 
 ## Formato del archivo de datos
 
@@ -58,7 +58,7 @@ Ambos analizadores aceptan exactamente los mismos archivos (lo comprueban `tests
 
 ## Claves
 
-Valores de Debian 13; entre paréntesis, el valor del fixture EL10. El comentario junto a cada valor en `debian13.conf` indica de qué spike (`docs/debian/spikes/<nombre>.md` de tlania-distro) o de qué comprobación en `tlania/base:deb13` proviene.
+Valores de Debian 13; entre paréntesis, el valor del fixture de pruebas cuando es distinto. El comentario junto a cada valor en `debian13.conf` indica de qué spike (`docs/debian/spikes/<nombre>.md` de tlania-distro) o de qué comprobación en `tlania/base:deb13` proviene.
 
 | Grupo | Claves |
 |---|---|
@@ -67,7 +67,7 @@ Valores de Debian 13; entre paréntesis, el valor del fixture EL10. El comentari
 | `file.*` | `tls_cert`=/etc/ssl/tlania/tlania.crt · `tls_key`=/etc/ssl/tlania/tlania.key · `prosody_cert`=/etc/ssl/tlania/prosody.crt · `prosody_key`=/etc/ssl/tlania/prosody.key · `ca_bundle`=/etc/ssl/certs/ca-certificates.crt · `openssl_cnf`=/etc/ssl/openssl.cnf · `apache_ssl_vhost`=/etc/apache2/sites-available/tlania-ssl.conf (vhost propio de Tlania; `default-ssl.conf` es conffile de apache2, D26) · `apache_error_log`=/var/log/apache2/error.log · `mail_log`=/var/log/mail.log · `php_timezone_ini`=/etc/php/8.4/mods-available/tlania-timezone.ini · `sasldb`=/etc/sasldb2 · `sasl_smtpd_conf`=/etc/postfix/sasl/smtpd.conf · `imapd_conf`=/etc/imapd.conf · `cyrus_conf`=/etc/cyrus.conf · `tftp_defaults`=/etc/default/tftpd-hpa · `vsftpd_conf`=/etc/vsftpd.conf · `odbc_mariadb_driver`=/usr/lib/x86_64-linux-gnu/odbc/libmaodbc.so · `mariadb_socket`=/run/mysqld/mysqld.sock · `os_release`=/etc/os-release · `product_release`=/etc/tlania-release · `apt_sources`=/etc/apt/sources.list.d/tlania.sources |
 | `odbc.*` | `mariadb_driver_name`=MariaDB Unicode (MariaDB): nombre de la sección del driver en `/etc/odbcinst.ini` |
 | `user.*`, `group.*` | `user.php`=asterisk · `group.web`=www-data (apache) · `user.cyrus`=cyrus · `group.sasldb`=sasl (mail) · `group.tls_key`=ssl-cert (root) |
-| `bin.*` | `service_wrapper`=/usr/sbin/tlania-service · `reconstruct`=/usr/lib/cyrus/bin/reconstruct (/usr/sbin/reconstruct) · `cyr_quota`=/usr/lib/cyrus/bin/quota (/usr/sbin/cyr_quota) · `cyr_expire`=/usr/lib/cyrus/bin/cyr_expire (/usr/sbin/cyr_expire) · `spamd`=/usr/sbin/spamd (/usr/bin/spamd) · `pkg_query`=/usr/bin/dpkg-query (rpm) · `pkg_manager`=/usr/bin/apt-get (/usr/bin/dnf) |
+| `bin.*` | `service_wrapper`=/usr/sbin/tlania-service · `reconstruct`=/usr/lib/cyrus/bin/reconstruct (/usr/sbin/reconstruct) · `cyr_quota`=/usr/lib/cyrus/bin/quota (/usr/sbin/cyr_quota) · `cyr_expire`=/usr/lib/cyrus/bin/cyr_expire (/usr/sbin/cyr_expire) · `spamd`=/usr/sbin/spamd (/usr/bin/spamd) · `pkg_query`=/usr/bin/dpkg-query · `pkg_manager`=/usr/bin/apt-get |
 | `pkg.*` (nombre lógico → paquete, D24) | `pkg.tlaniaPBX`=tlaniapbx · `pkg.tlania-email_admin`=tlania-email-admin · `pkg.tlania-my_extension`=tlania-my-extension · `pkg.tlania-config_helpers`=tlania-config-helpers · `pkg.asterisk`=tlania-asterisk · `pkg.dahdi`=tlania-dahdi-dkms · `pkg.RoundCubeMail`=roundcube · `pkg.hylafax`=hylafax-server · identidad para el resto (`pkg()` / `platform_pkg_*`) |
 | `log.*`, `apt.*` | `log.mail_source`=journal (file) · `apt.testing_suite`=tlania-13-testing (tlania-testing) |
 
@@ -117,4 +117,4 @@ if platform_pkg_installed dahdi; then ...; fi
 
 Pruebas: las pruebas en proceso inyectan `$GLOBALS['TLANIA_PLATFORM']` (o `$GLOBALS['TLANIA_PLATFORM_FILE']`); las pruebas que lanzan subprocesos sustituyen las rutas de la clase y del archivo de datos por las del checkout hermano `../tlania-config_helpers` (`platform/TlaniaPlatform.class.php`, `platform/platform.sh`, `platform/platform.d/debian13.conf`; patrón Sandbox) y fallan con un mensaje claro si ese checkout no está o exportan `TLANIA_PLATFORM_FILE` para el shell. Sin root, sin red y sin herramientas exclusivas de Debian.
 
-Prohibido en los consumidores: leer `/etc/os-release` para decidir rutas, sondear `is_dir('/etc/apache2')`, volver a un literal de EL cuando falta una clave (salvo los lectores de copias de seguridad antiguas que nombran T14.5/T14.7), y `eval`/`source` del archivo de datos.
+Prohibido en los consumidores: leer `/etc/os-release` para decidir rutas, sondear `is_dir('/etc/apache2')`, volver a un literal de ruta cuando falta una clave (salvo los lectores de copias de seguridad antiguas que nombran T14.5/T14.7), y `eval`/`source` del archivo de datos.
