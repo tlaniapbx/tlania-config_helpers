@@ -1,4 +1,11 @@
 #!/bin/bash
+# tlania-change-sip - give chan_pjsip the default SIP ports (5060, TLS 5061)
+#
+# Asterisk 22/24 have no chan_sip, so PJSIP is the only driver and nothing is asked: chan_pjsip
+# gets 5060/5061, the chan_sip settings keep 5066/5067 (and no WebSocket) so the two never
+# collide, and the PBX is reloaded. Run by tlania-admin-passwords --init (first boot).
+# Exit: 0 done (or Asterisk 11: nothing to do), 1 dialog, configuration or database missing,
+# 3 the reload failed.
 function check_dialog()
 {
     if ! dialog &> /dev/null
@@ -14,14 +21,6 @@ function check_astVer()
     if [ "$astVersion" = "Asterisk 11" ] || [ -z "$astVersion" ]
     then
         exit 0
-    fi
-    if [ "$astVersion" = "Asterisk 13" ] 
-    then
-         optSIP="on"
-         optPJSIP="off"
-    else
-         optSIP="off"
-         optPJSIP="on"
     fi
 }
 
@@ -42,45 +41,20 @@ function logo()
 BACKTITLE=Tlania
 check_astVer
 check_dialog
-source /etc/tlania.conf
+source "${TLANIA_CONF:-/etc/tlania.conf}"
 if [ -z $mysqlrootpwd ]
 then
     echo "ERROR: Cannot load /etc/tlania.conf"
     exit 1
 fi
 check_database
-selSIP=$((dialog --backtitle "Tlania" --no-tags \
---radiolist "Select default SIP channel driver(default port 5060, secondary 5066):" 10 60 10 \
- sip "chan_sip" $optSIP \
- pjsip "chan_pjsip" $optPJSIP \
- > /dev/tty) 2>&1)
-if [ -z $selSIP ]
-then
-    #Ningún canal seleccionado
-    exit 2
-fi
 
-#Establecer puertos
-case $selSIP in
-    sip)
-        sipPort="5060"
-        sipTLS="5061"
-        sipWS="yes"
-        pjsipPort="5066"
-        pjsipTLS="5067"
-    ;;
-    pjsip)
-        sipPort="5066"
-        sipTLS="5067"
-        sipWS="no"
-        pjsipPort="5060"
-        pjsipTLS="5061"
-    ;;
-    *)
-        echo "Error settings ports"
-        exit 1
-    ;;
-esac
+# PJSIP on the default ports; chan_sip (absent on Asterisk 22/24) on the secondary ones
+sipPort="5066"
+sipTLS="5067"
+sipWS="no"
+pjsipPort="5060"
+pjsipTLS="5061"
 
 (
   mysql -uroot -p$mysqlrootpwd asterisk -e "REPLACE INTO sipsettings(keyword,data,seq) VALUES('bindport','$sipPort',1);"
@@ -98,4 +72,3 @@ then
 else
     clear
 fi
-

@@ -1,3 +1,11 @@
+tlania-config-helpers (5.0.0.13) trixie; urgency=medium
+
+  * FX-63: tlania-change-sip no longer offers chan_sip, which Asterisk 22/24
+    do not have: PJSIP is the only driver, so it asks nothing and gives
+    chan_pjsip the default ports (5060, TLS 5061), chan_sip settings 5066/5067.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 07:15:46 +0000
+
 tlania-config-helpers (5.0.0.12) trixie; urgency=medium
 
   * Maintainer is the official project identity (FX-51); Homepage, Vcs and
