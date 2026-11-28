@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # tlania-change-language se ejecuta como root y entrega la selección de idioma
 # en /tmp/ipbx.lang. Antes hacía "source" de ese archivo, de modo que cualquier usuario local podía
 # plantar uno y ejecutar código como root. Verifica las funciones auxiliares que lo reemplazan.

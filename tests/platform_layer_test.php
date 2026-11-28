@@ -1,5 +1,11 @@
 <?php
 /*
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * Platform layer (T14.1, shipped by tlania-config-helpers since D42): TlaniaPlatform
  * (platform/TlaniaPlatform.class.php, installed in /usr/share/tlania/libs/) reads /usr/share/tlania/platform.d/debian13.conf,
  * a key=value file that is parsed, never included or sourced. Checks:

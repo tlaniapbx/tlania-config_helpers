@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # FX-63: Asterisk 24 has no chan_sip, so tlania-change-sip must not offer it. PJSIP is the
 # only driver: the script asks nothing (no dialog radiolist) and gives chan_pjsip the default
 # ports (5060, TLS 5061), keeping 5066/5067 in the chan_sip settings, then reloads the PBX.

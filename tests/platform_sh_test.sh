@@ -1,4 +1,8 @@
 #!/bin/sh
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck disable=SC2015,SC2016  # pass/fail never fail; literal $( ) is the test input
 # Shell twin of the platform layer (T14.1): platform/platform.sh (installed as
 # /usr/share/tlania/platform.sh by tlania-config-helpers), sourced

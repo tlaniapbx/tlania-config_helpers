@@ -1,4 +1,8 @@
 #!/bin/sh
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck disable=SC2015  # pass/fail never fail
 # Root cases of the shell platform layer (platform/platform.sh, T14.1 and the Phase 14 verifier
 # findings F1/F6). Must run as root (a container or the CI root list); as a regular user it

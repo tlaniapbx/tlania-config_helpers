@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Tlania platform layer, shell twin of /usr/share/tlania/libs/TlaniaPlatform.class.php (T14.1).
 # Sourced by root helpers:  . /usr/share/tlania/platform.sh
 #
