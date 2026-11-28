@@ -4,14 +4,14 @@ tlania-config-helpers (5.0.0.13) trixie; urgency=medium
     do not have: PJSIP is the only driver, so it asks nothing and gives
     chan_pjsip the default ports (5060, TLS 5061), chan_sip settings 5066/5067.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 07:15:46 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Mon, 23 Nov 2026 07:15:46 +0000
 
 tlania-config-helpers (5.0.0.12) trixie; urgency=medium
 
   * Maintainer is the official project identity (FX-51); Homepage, Vcs and
     Source fields point at github.com/tlaniapbx.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 04:13:19 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Mon, 23 Nov 2026 04:13:19 +0000
 
 tlania-config-helpers (5.0.0.11) trixie; urgency=medium
 
@@ -20,7 +20,7 @@ tlania-config-helpers (5.0.0.11) trixie; urgency=medium
     language in TLANIA_DEFAULT_LANGUAGE (first boot passes es) over the
     current one; English stays selectable.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 18:00:00 -0600
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 18:00:00 -0600
 
 tlania-config-helpers (5.0.0.10) trixie; urgency=medium
 
@@ -36,7 +36,7 @@ tlania-config-helpers (5.0.0.10) trixie; urgency=medium
       FALSE only when the key is absent from a readable, safe, well-formed
       file; a file error throws (PHP) or exits 2 (shell).
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 05:40:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 05:40:00 +0000
 
 tlania-config-helpers (5.0.0.9) trixie; urgency=medium
 
@@ -44,14 +44,14 @@ tlania-config-helpers (5.0.0.9) trixie; urgency=medium
     (sites-available/tlania-ssl.conf; default-ssl.conf belongs to apache2,
     D26); new group.tls_key=ssl-cert.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 00:10:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 00:10:00 +0000
 
 tlania-config-helpers (5.0.0.8) trixie; urgency=medium
 
   * Platform layer: pkg.RoundCubeMail=roundcube and pkg.hylafax=hylafax-server
     for the versions panel (Phase 14 G1).
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 23:10:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sat, 21 Nov 2026 23:10:00 +0000
 
 tlania-config-helpers (5.0.0.7) trixie; urgency=medium
 
@@ -59,7 +59,7 @@ tlania-config-helpers (5.0.0.7) trixie; urgency=medium
     bin.cyr_quota and bin.cyr_expire (measured on trixie), requested by
     the tlania-system and tlaniaPBX ports.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 22:30:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sat, 21 Nov 2026 22:30:00 +0000
 
 tlania-config-helpers (5.0.0.6) trixie; urgency=medium
 
@@ -71,7 +71,7 @@ tlania-config-helpers (5.0.0.6) trixie; urgency=medium
     never sourced), root:root 0644. tlania-framework, tlaniaPBX,
     tlania-firstboot and every module depend on this package for it.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 02:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 02:00:00 +0000
 
 tlania-config-helpers (5.0.0.5) trixie; urgency=medium
 
@@ -81,4 +81,4 @@ tlania-config-helpers (5.0.0.5) trixie; urgency=medium
     line (decisions D24, D41). Version 5.0.0.5 continues the RPM
     numbering (last RPM: 5.0.0-4), as D24 requires.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 18:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sat, 21 Nov 2026 18:00:00 +0000
