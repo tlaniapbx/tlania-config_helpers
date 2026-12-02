@@ -3,13 +3,13 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# shellcheck disable=SC2015,SC2016  # pass/fail never fail; literal $( ) is the test input
-# Shell twin of the platform layer (T14.1): platform/platform.sh (installed as
-# /usr/share/tlania/platform.sh by tlania-config-helpers), sourced
-# by root helpers. Checks platform_get / platform_unit / platform_pkg_installed /
-# platform_pkg_version and platform_file_ok (the root ownership rule, called with a faked
-# euid so no root is needed). POSIX sh only: runs under dash and bash.
-# Usage: sh tests/platform_sh_test.sh
+# shellcheck disable=SC2015,SC2016  # pass/fail nunca fallan; el $( ) literal es la entrada de la prueba
+# Gemela en shell de la capa de plataforma: platform/platform.sh (instalado como
+# /usr/share/tlania/platform.sh por tlania-config-helpers), cargado con source
+# por los auxiliares de root. Comprueba platform_get / platform_unit / platform_pkg_installed /
+# platform_pkg_version y platform_file_ok (la regla de propiedad de root, llamada con un
+# euid simulado para no necesitar root). Solo POSIX sh: se ejecuta con dash y con bash.
+# Uso: sh tests/platform_sh_test.sh
 top=$(cd "$(dirname "$0")/.." && pwd)
 PSH=$top/platform/platform.sh
 DATA=$top/platform/platform.d/debian13.conf
@@ -25,7 +25,7 @@ if [ ! -f "$PSH" ]; then
 fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-# run a command line with platform.sh sourced, data file $1
+# ejecuta una línea de comandos con platform.sh cargado y el archivo de datos $1
 run() { f=$1; shift; TLANIA_PLATFORM_FILE=$f sh -c '. "$0"; "$@"' "$PSH" "$@"; }
 
 eq "platform_get unit.apache" "$(run "$DATA" platform_get unit.apache)" apache2
@@ -34,7 +34,7 @@ eq "platform_unit apache" "$(run "$DATA" platform_unit apache)" apache2.service
 eq "platform_unit mariadb" "$(run "$DATA" platform_unit mariadb)" mariadb.service
 eq "EL10 fixture: platform_unit apache" "$(run "$EL10" platform_unit apache)" httpd.service
 
-# unknown key: exit 2, the key named on stderr, nothing on stdout
+# clave desconocida: sale con 2, la clave se nombra en stderr, nada en stdout
 out=$(run "$DATA" platform_get unit.nosuchthing 2>"$tmp/err"); rc=$?
 eq "unknown key exits 2" "$rc" 2
 eq "unknown key prints nothing on stdout" "$out" ""
@@ -43,7 +43,7 @@ run "$DATA" platform_unit nosuchthing >/dev/null 2>"$tmp/err"; rc=$?
 eq "platform_unit of an unknown name exits 2" "$rc" 2
 grep -q 'unit.nosuchthing' "$tmp/err" && pass "platform_unit names the key" || fail "platform_unit names the key"
 
-# empty value, malformed line, invalid key, duplicate key, missing file: errors (exit 2)
+# valor vacío, línea mal formada, clave inválida, clave duplicada, archivo inexistente: errores (sale con 2)
 printf 'unit.empty=\nunit.full=x\n' > "$tmp/empty.conf"
 run "$tmp/empty.conf" platform_get unit.empty >/dev/null 2>"$tmp/err"; rc=$?
 eq "empty value exits 2" "$rc" 2
@@ -59,13 +59,13 @@ done
 run "$tmp/nosuchfile.conf" platform_get unit.apache >/dev/null 2>&1; rc=$?
 eq "a missing data file exits 2" "$rc" 2
 
-# the data file is data: a value with shell syntax comes back verbatim, nothing runs
+# el archivo de datos es dato: un valor con sintaxis de shell se devuelve tal cual, nada se ejecuta
 printf 'x.cmd=$(touch %s/pwned) `touch %s/pwned2`; touch %s/pwned3\n' "$tmp" "$tmp" "$tmp" > "$tmp/inject.conf"
 v=$(run "$tmp/inject.conf" platform_get x.cmd)
 eq "shell syntax in a value is returned verbatim" "$v" "\$(touch $tmp/pwned) \`touch $tmp/pwned2\`; touch $tmp/pwned3"
 [ ! -e "$tmp/pwned" ] && [ ! -e "$tmp/pwned2" ] && [ ! -e "$tmp/pwned3" ] && pass "no command in a value runs" || fail "no command in a value runs"
 
-# root ownership rule, with a faked euid
+# regla de propiedad de root, con un euid simulado
 cp "$DATA" "$tmp/mode.conf"
 for m in 664 646 666; do
     chmod "$m" "$tmp/mode.conf"
@@ -83,7 +83,7 @@ if [ -f /etc/os-release ] && [ "$(stat -L -c %u /etc/os-release)" = 0 ]; then
     run "$DATA" platform_file_ok /etc/os-release 0; eq "a root-owned 0644 file is accepted when euid is 0" "$?" 0
 fi
 
-# package queries go through bin.pkg_query with dpkg-query's CLI and the pkg.* map
+# las consultas de paquetes pasan por bin.pkg_query con la CLI de dpkg-query y el mapa pkg.*
 mkdir "$tmp/bin"
 cat > "$tmp/bin/dpkg-query" <<'EOF'
 #!/bin/sh
@@ -111,7 +111,7 @@ eq "platform_pkg_version of a missing package returns 1" "$rc" 1
 run "$tmp/pkg.conf" platform_pkg_installed '-x' >/dev/null 2>&1; rc=$?
 eq "a package name starting with - is refused (exit 2)" "$rc" 2
 
-# T14 verifier F5: the key is matched as given (no awk escape processing) and must look like a key
+# la clave se compara tal cual (sin procesar escapes de awk) y debe tener forma de clave
 out=$(run "$DATA" platform_get 'unit\056apache' 2>"$tmp/err"); rc=$?
 eq "platform_get 'unit\\056apache' exits 2" "$rc" 2
 eq "platform_get 'unit\\056apache' prints nothing" "$out" ""
@@ -120,7 +120,7 @@ for k in 'a b' 'unit.apache;x' 'a/b' 'é'; do
     [ "$rc" = 2 ] && grep -q 'invalid key' "$tmp/err" && pass "an invalid key is refused: '$k'" || fail "an invalid key is refused: '$k'" "rc=$rc $(cat "$tmp/err")"
 done
 
-# T14 verifier F4: one CR before the newline is the line ending; anything else stays in the value
+# un CR antes del salto de línea es el fin de línea; cualquier otro queda en el valor
 printf 'crlf.key=1\r\ncr2.key=1\r\r\nlf.key=1\n' > "$tmp/cr.conf"
 eq "a CRLF line: the CR is the line ending" "$(run "$tmp/cr.conf" platform_get crlf.key)" 1
 eq "a line ending in CR CR LF keeps one CR in the value" "$(run "$tmp/cr.conf" platform_get cr2.key | od -An -c | tr -s ' ')" " 1 \r \n"
@@ -128,8 +128,8 @@ printf 'a=1\n\r\r\n' > "$tmp/crcr.conf"
 run "$tmp/crcr.conf" platform_get a >/dev/null 2>&1; rc=$?
 eq "a line of two CRs is malformed (not blank)" "$rc" 2
 
-# T14 verifier F6: a package name maps to itself only when pkg.NAME is absent from a readable,
-# safe, well-formed data file; any other failure is exit 2
+# un nombre de paquete se mapea a sí mismo solo cuando pkg.NOMBRE no está en un archivo de datos legible,
+# seguro y bien formado; cualquier otro fallo sale con 2
 eq "_platform_pkg_name of an absent key is the name itself" "$(run "$DATA" _platform_pkg_name tlania-security)" tlania-security
 eq "_platform_pkg_name of a mapped name" "$(run "$DATA" _platform_pkg_name tlaniaPBX)" tlaniapbx
 eq "_platform_pkg_name of a name with + (never a key) is the name itself" "$(run "$DATA" _platform_pkg_name libstdc++6)" libstdc++6
@@ -142,8 +142,8 @@ printf 'pkg.empty=\n' > "$tmp/pkgempty.conf"
 run "$tmp/pkgempty.conf" _platform_pkg_name empty >/dev/null 2>&1; rc=$?
 eq "_platform_pkg_name of an empty pkg.NAME exits 2" "$rc" 2
 
-# T14 verifier F1: as root only the installed data file is read; TLANIA_PLATFORM_FILE is ignored
-# (the euid is faked through _platform_data_file; the root run below proves it for real)
+# como root solo se lee el archivo de datos instalado; TLANIA_PLATFORM_FILE se ignora
+# (el euid se simula con _platform_data_file; la ejecución como root más abajo lo demuestra de verdad)
 eq "_platform_data_file for euid 0 ignores TLANIA_PLATFORM_FILE" \
     "$(TLANIA_PLATFORM_FILE=$tmp/other.conf sh -c '. "$0"; _platform_data_file 0' "$PSH")" /usr/share/tlania/platform.d/debian13.conf
 eq "_platform_data_file for another euid honours TLANIA_PLATFORM_FILE" \
@@ -152,7 +152,7 @@ eq "_platform_data_file without TLANIA_PLATFORM_FILE is the installed file" \
     "$(env -u TLANIA_PLATFORM_FILE sh -c '. "$0"; _platform_data_file 1000' "$PSH")" /usr/share/tlania/platform.d/debian13.conf
 eq "PLATFORM_DEFAULT_FILE from the environment changes nothing" \
     "$(PLATFORM_DEFAULT_FILE=$tmp/other.conf sh -c '. "$0"; _platform_data_file 0' "$PSH")" /usr/share/tlania/platform.d/debian13.conf
-# the root cases (TLANIA_PLATFORM_FILE ignored, one descriptor) are in platform_sh_root_test.sh
+# los casos de root (TLANIA_PLATFORM_FILE ignorado, un solo descriptor) están en platform_sh_root_test.sh
 
 echo
 [ $fails -eq 0 ] && echo "all checks passed" || { echo "$fails check(s) failed"; exit 1; }

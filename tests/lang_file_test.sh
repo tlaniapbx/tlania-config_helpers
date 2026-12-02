@@ -40,7 +40,7 @@ webLang=; ipbxLang=
 read_selection
 check "round trip keeps the values" "[ \"\$webLang\" = es ] && [ \"\$ipbxLang\" = es_ES ]"
 
-# idioma que propone el diálogo (T15.7): español por defecto, el actual si existe,
+# idioma que propone el diálogo: español por defecto, el actual si existe,
 # el de TLANIA_DEFAULT_LANGUAGE (primer arranque) por encima de ambos
 proposeLang=; currentLang=
 check "no current language: Spanish is proposed" "[ \"\$(proposed_language)\" = es ]"

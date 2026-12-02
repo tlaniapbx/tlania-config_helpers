@@ -3,11 +3,11 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# FX-63: Asterisk 24 has no chan_sip, so tlania-change-sip must not offer it. PJSIP is the
-# only driver: the script asks nothing (no dialog radiolist) and gives chan_pjsip the default
-# ports (5060, TLS 5061), keeping 5066/5067 in the chan_sip settings, then reloads the PBX.
-# The caller (tlania-firstboot tlania-admin-passwords --init) runs it with stdout to /dev/null
-# and ignores its exit status. Commands are stubs on PATH; TLANIA_CONF points at a fixture.
+# Asterisk 24 no tiene chan_sip, así que tlania-change-sip no debe ofrecerlo. PJSIP es el
+# único controlador: el script no pregunta nada (sin diálogo radiolist) y asigna a chan_pjsip los puertos
+# predeterminados (5060, TLS 5061), conservando 5066/5067 en los ajustes de chan_sip, y luego recarga la central.
+# Quien lo invoca (tlania-firstboot tlania-admin-passwords --init) lo ejecuta con la salida estándar hacia /dev/null
+# e ignora su estado de salida. Los comandos son stubs en el PATH; TLANIA_CONF apunta a un archivo de prueba.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 w=$(mktemp -d); trap 'rm -rf "$w"' EXIT

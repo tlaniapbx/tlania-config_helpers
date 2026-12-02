@@ -1,11 +1,11 @@
 #!/bin/bash
-# tlania-change-sip - give chan_pjsip the default SIP ports (5060, TLS 5061)
+# tlania-change-sip - asigna a chan_pjsip los puertos SIP predeterminados (5060, TLS 5061)
 #
-# Asterisk 22/24 have no chan_sip, so PJSIP is the only driver and nothing is asked: chan_pjsip
-# gets 5060/5061, the chan_sip settings keep 5066/5067 (and no WebSocket) so the two never
-# collide, and the PBX is reloaded. Run by tlania-admin-passwords --init (first boot).
-# Exit: 0 done (or Asterisk 11: nothing to do), 1 dialog, configuration or database missing,
-# 3 the reload failed.
+# Asterisk 22/24 no tienen chan_sip, así que PJSIP es el único controlador y no se pregunta nada:
+# chan_pjsip usa 5060/5061, los ajustes de chan_sip conservan 5066/5067 (y sin WebSocket) para que
+# nunca choquen, y se recarga la central. Lo ejecuta tlania-admin-passwords --init (primer arranque).
+# Salida: 0 hecho (o Asterisk 11: nada que hacer), 1 falta el diálogo, la configuración o la base de
+# datos, 3 falló la recarga.
 function check_dialog()
 {
     if ! dialog &> /dev/null
@@ -49,7 +49,7 @@ then
 fi
 check_database
 
-# PJSIP on the default ports; chan_sip (absent on Asterisk 22/24) on the secondary ones
+# PJSIP en los puertos predeterminados; chan_sip (ausente en Asterisk 22/24) en los secundarios
 sipPort="5066"
 sipTLS="5067"
 sipWS="no"
