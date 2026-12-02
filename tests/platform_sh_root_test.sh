@@ -4,8 +4,8 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck disable=SC2015  # pass/fail never fail
-# Casos de root de la capa de plataforma en shell (platform/platform.sh, incluida la comprobación de
-# clave exacta y de fin de línea). Debe ejecutarse como root (un contenedor o la lista de root de CI); como usuario
+# Casos de root de la capa de plataforma en shell (platform/platform.sh): los que solo pueden
+# comprobarse como root. Debe ejecutarse como root (un contenedor o la lista de root de CI); como usuario
 # normal imprime SKIP y termina con 0. platform_sh_test.sh cubre todo lo demás como usuario normal.
 # - como root se ignora TLANIA_PLATFORM_FILE: solo se lee el archivo de datos instalado;
 # - el archivo instalado se comprueba y se lee mediante un único descriptor: un enlace simbólico que
