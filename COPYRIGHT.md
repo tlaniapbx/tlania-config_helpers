@@ -4,28 +4,43 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Copyright - tlania-config_helpers
 
-Not legal advice and not a legal certification of compliance. Facts below come from file headers,
-`NOTICE`, `THIRD_PARTY.md` and git history; unknown values are `NOASSERTION`.
+Este documento no constituye asesoría legal ni una certificación de cumplimiento legal. Los datos
+provienen de las cabeceras de los archivos, de `NOTICE`, de `THIRD_PARTY.md` y del historial de git;
+los valores desconocidos se escriben `NOASSERTION`.
 
-Tlania PBX is an independent open source project based on Issabel 5. Original copyright notices
-are kept verbatim in every file (see `docs/legal/PROVENANCE.md` for the origin of this repository).
-The Tlania credit holder is Evert Daniel Romero Garrido <tlaniapbx@gmail.com>; it is recorded only for
-verified own modifications or original files, never for upstream code.
+Tlania PBX es un proyecto independiente de código abierto basado en Issabel 5. Los avisos de
+copyright originales se conservan sin cambios en cada archivo (el origen de este repositorio está
+descrito en `docs/legal/PROVENANCE.md`). El titular del crédito de Tlania es Evert Daniel Romero
+Garrido <tlaniapbx@gmail.com>; se registra solo para modificaciones propias verificadas o para
+archivos originales, nunca para código de origen externo (*upstream*).
 
-## Holders per component
+## Titulares por componente
 
-| Component | Holders | Original or modified | License |
+| Componente | Titulares | Original o modificado | Licencia |
 |---|---|---|---|
-| tlania-change-language, tlania-change-sip (inherited Issabel config helpers) | Issabel Foundation and contributors; PaloSanto Solutions S.A. (collective names from NOTICE; no per-file holder in the files) | Modified for Debian 13 | No header: license not determined |
-| platform/, tests/ (files tagged with SPDX) | 2026 Evert Daniel Romero Garrido | Original Tlania | GPL-3.0-or-later (SPDX tag) |
+| tlania-change-language, tlania-change-sip (scripts auxiliares de configuración heredados de Issabel) | Issabel Foundation and contributors; PaloSanto Solutions S.A. (nombres colectivos de `NOTICE`; los archivos no indican titular por archivo) | Modificados para Debian 13 | Sin cabecera: licencia no determinada |
+| platform/, tests/ (archivos con etiqueta SPDX) | 2026 Evert Daniel Romero Garrido | Original de Tlania | GPL-3.0-or-later (etiqueta SPDX) |
 
-## Original and Tlania work
+## Original y trabajo de Tlania
 
-- Original: No source file carries a license header. README quotes a "GPLv2 or later" notice; LICENSE is GPLv3; NOTICE declares GPL-3.0-or-later. Header evidence: none (26 files without header). Per-file original license: NOASSERTION.
-- Tlania modifications: Debian 13 platform layer (platform/), the issabel-to-tlania rename of tlania-change-language and tlania-change-sip (2026-11-21), the PJSIP-only change of tlania-change-sip (2026-11-23), tests, Debian packaging (debian/), CI and documentation, all committed by Evert Daniel Romero Garrido from 2023-10 onward.
+- **Original:** ningún archivo fuente lleva cabecera de licencia. El README cita un aviso «GPLv2 or later»; `LICENSE` es GPLv3; `NOTICE` declara GPL-3.0-or-later. Evidencia en cabeceras: ninguna (26 archivos sin cabecera). Licencia original por archivo: NOASSERTION.
+- **Modificaciones de Tlania:** capa de plataforma para Debian 13 (platform/), el cambio de nombre de issabel a tlania en tlania-change-language y tlania-change-sip (2026-11-21), el cambio a solo PJSIP en tlania-change-sip (2026-11-23), pruebas, empaquetado de Debian (debian/), CI y documentación, todo confirmado (*commit*) por Evert Daniel Romero Garrido desde 2023-10.
+- Los avisos de copyright, los autores, los titulares y los avisos de licencia originales se conservan sin cambios; no se quitó ni se reemplazó ninguno.
+- El crédito de Tlania se añade solo para modificaciones verificadas o archivos originales, nunca para código heredado.
+- El texto de la cabecera de cada archivo determina su licencia; las etiquetas de `LICENSE`, `NOTICE`, `README.md` y `debian/copyright` no la sustituyen.
+- Los componentes de terceros conservan sus propios titulares y licencias (ver `THIRD_PARTY.md`).
 
-## Pending
+## Archivos sin licencia determinada
 
-- Files without a license header are mapped in `REUSE.toml` to `LicenseRef-Tlania-Unresolved` (license not
-  determined, no license granted by the placeholder). Incident register: `tlania-distro/reports/license-audit/unresolved-licenses.csv` (UL-009).
-- Logo and art under `docs/images/` have no documented license or author (media incident MED-01).
+Los archivos sin cabecera de licencia se asignan en `REUSE.toml` a `LicenseRef-Tlania-Unresolved`:
+la licencia no está determinada y ese marcador no concede ninguna licencia. El registro de casos
+pendientes está en `reports/license-audit/unresolved-licenses.csv`, en el repositorio
+[tlania-distro](https://github.com/tlaniapbx/tlania-distro).
+
+El logotipo y el arte de `docs/images/` no tienen licencia ni autor documentados: el titular
+declarado es Evert Daniel Romero Garrido y la licencia no está determinada.
+
+La distribución Tlania deriva de Issabel (Issabel Foundation and contributors), que a su vez deriva
+de Elastix (PaloSanto Solutions S.A.); issabelPBX deriva de FreePBX 2.x. El linaje se conserva en
+`NOTICE`. El nombre y el logotipo de Tlania, como marca, no están licenciados por la concesión de
+derechos de autor.
