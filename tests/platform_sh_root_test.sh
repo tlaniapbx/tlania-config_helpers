@@ -4,17 +4,17 @@
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck disable=SC2015  # pass/fail never fail
-# Root cases of the shell platform layer (platform/platform.sh, T14.1 and the Phase 14 verifier
-# findings F1/F6). Must run as root (a container or the CI root list); as a regular user it
-# prints SKIP and exits 0. platform_sh_test.sh covers everything else as a regular user.
-# - as root TLANIA_PLATFORM_FILE is ignored: only the installed data file is read;
-# - the installed file is checked and read through one descriptor: a symlink flipped between a
-#   root-owned file and a user's file never yields the user's value;
-# - an unsafe installed file (world-writable) is refused by platform_get and by the package-name
-#   map (exit 2, never the identity).
-# The "installed" file is substituted in-process: PLATFORM_DEFAULT_FILE is assigned when
-# platform.sh is sourced, so only the sourcing script can change it, never the environment.
-# Usage: sh tests/platform_sh_root_test.sh   (as root)
+# Casos de root de la capa de plataforma en shell (platform/platform.sh): los que solo pueden
+# comprobarse como root. Debe ejecutarse como root (un contenedor o la lista de root de CI); como usuario
+# normal imprime SKIP y termina con 0. platform_sh_test.sh cubre todo lo demás como usuario normal.
+# - como root se ignora TLANIA_PLATFORM_FILE: solo se lee el archivo de datos instalado;
+# - el archivo instalado se comprueba y se lee mediante un único descriptor: un enlace simbólico que
+#   alterne entre un archivo de root y uno de un usuario nunca produce el valor del usuario;
+# - un archivo instalado inseguro (escribible por todos) es rechazado por platform_get y por el mapa
+#   de nombres de paquete (sale con 2, nunca con la identidad).
+# El archivo "instalado" se sustituye dentro del proceso: PLATFORM_DEFAULT_FILE se asigna cuando se
+# carga platform.sh con source, así que solo el script que lo carga puede cambiarlo, nunca el entorno.
+# Uso: sh tests/platform_sh_root_test.sh   (como root)
 top=$(cd "$(dirname "$0")/.." && pwd)
 PSH=$top/platform/platform.sh
 if [ "$(id -u)" -ne 0 ]; then
@@ -33,7 +33,7 @@ printf 'unit.apache=installed-value\npkg.foo=foo-installed\n' > "$tmp/installed.
 printf 'unit.apache=override-value\npkg.foo=foo-override\n' > "$tmp/override.conf"
 chown 0:0 "$tmp/installed.conf" "$tmp/override.conf"
 chmod 644 "$tmp/installed.conf" "$tmp/override.conf"
-# run a command with platform.sh sourced, $1 as the installed file, the override pointing elsewhere
+# ejecuta un comando con platform.sh cargado, $1 como archivo instalado y la sustitución apuntando a otro lado
 asroot() { f=$1; shift; TLANIA_PLATFORM_FILE=$tmp/override.conf sh -c '. "$0"; PLATFORM_DEFAULT_FILE=$1; shift; "$@"' "$PSH" "$f" "$@"; }
 
 eq "TLANIA_PLATFORM_FILE (a root-owned 0644 file) is ignored as root" "$(asroot "$tmp/installed.conf" platform_get unit.apache)" installed-value
@@ -49,7 +49,7 @@ eq "the package-name map with an unsafe file exits 2 (no identity)" "$rc" 2
 eq "the package-name map with an unsafe file prints nothing" "$out" ""
 chmod 644 "$tmp/installed.conf"
 
-# a symlink flipped between the root file and a user's file: never the user's value
+# un enlace simbólico que alterna entre el archivo de root y el de un usuario: nunca el valor del usuario
 user=nobody
 if id "$user" >/dev/null 2>&1; then
     printf 'unit.apache=user-value\n' > "$tmp/user.conf"

@@ -6,25 +6,26 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 /*
- * Tlania platform layer (T14.1): the service names, paths, users and package names that
- * differ between platforms, read from one data file. There is no OS detection: the installed
- * data file is the platform.
+ * Capa de plataforma de Tlania: los nombres de servicios, rutas, usuarios y paquetes que
+ * cambian de una plataforma a otra, leídos desde un único archivo de datos. No hay detección
+ * del sistema operativo: el archivo de datos instalado es la plataforma.
  *
- * Data file: /usr/share/tlania/platform.d/debian13.conf, lines "key=value", "#" comments,
- * blank lines; no quoting, no expansion; key and value are trimmed of blanks and tabs; a value
- * may contain "="; one CR right before the newline is the line ending, any other CR is data.
- * The file is parsed, never included, sourced or evaluated. The shell twin is
- * /usr/share/tlania/platform.sh and accepts exactly the same files.
+ * Archivo de datos: /usr/share/tlania/platform.d/debian13.conf, líneas "clave=valor", comentarios
+ * con "#", líneas en blanco; sin comillas ni expansión; la clave y el valor se recortan de espacios
+ * y tabuladores; un valor puede contener "="; un CR justo antes del salto de línea es el fin de
+ * línea, cualquier otro CR es dato. El archivo se analiza, nunca se incluye, se ejecuta con source
+ * ni se evalúa. Su gemelo en shell es /usr/share/tlania/platform.sh y acepta exactamente los mismos
+ * archivos.
  *
- * Location: this canonical copy is root-owned under /usr/share/tlania/libs/; root helpers load
- * it from there only. Web code loads it through the one-line stub
+ * Ubicación: esta copia canónica pertenece a root bajo /usr/share/tlania/libs/; los auxiliares de
+ * root la cargan solo desde ahí. El código web la carga mediante el stub de una línea
  * /var/www/html/libs/TlaniaPlatform.class.php.
  *
- * Test overrides (no environment variable is read):
- *   $GLOBALS['TLANIA_PLATFORM']      array key => value, wins per key
- *   $GLOBALS['TLANIA_PLATFORM_FILE'] path of another data file
- * When the effective uid is 0 the data file must be owned by root and not writable by group
- * or others, otherwise it is refused.
+ * Sustituciones para pruebas (no se lee ninguna variable de entorno):
+ *   $GLOBALS['TLANIA_PLATFORM']      arreglo clave => valor, prevalece por clave
+ *   $GLOBALS['TLANIA_PLATFORM_FILE'] ruta de otro archivo de datos
+ * Cuando el uid efectivo es 0, el archivo de datos debe pertenecer a root y no ser escribible por
+ * el grupo ni por otros; de lo contrario se rechaza.
  */
 if (!class_exists('TlaniaPlatform', FALSE)) {
 
@@ -37,7 +38,7 @@ final class TlaniaPlatform
     private static $cache = array();
 
     /**
-     * Value of a key. Throws RuntimeException naming the key when it is unknown or empty.
+     * Valor de una clave. Lanza RuntimeException con el nombre de la clave cuando es desconocida o está vacía.
      */
     public static function get($key)
     {
@@ -56,16 +57,16 @@ final class TlaniaPlatform
         return $map[$key];
     }
 
-    /** systemd unit of a logical service: get("unit.$name") plus ".service". */
+    /** Unidad de systemd de un servicio lógico: get("unit.$name") más ".service". */
     public static function unit($name)
     {
         return self::get("unit.$name").'.service';
     }
 
     /**
-     * Package name of a logical package name: pkg.<name> when present, the name itself when the
-     * key is absent from a readable, safe, well-formed data file. An unreadable, unsafe or
-     * malformed file, or an empty pkg.<name>, throws RuntimeException.
+     * Nombre de paquete de un nombre lógico: pkg.<nombre> cuando existe; el propio nombre cuando la
+     * clave no está en un archivo de datos legible, seguro y bien formado. Un archivo ilegible,
+     * inseguro o mal formado, o un pkg.<nombre> vacío, lanza RuntimeException.
      */
     public static function pkg($name)
     {
@@ -77,8 +78,8 @@ final class TlaniaPlatform
     }
 
     /**
-     * TRUE when the key resolves to a non-empty value, FALSE when it is absent or empty. An
-     * unreadable, unsafe or malformed data file throws RuntimeException.
+     * TRUE cuando la clave se resuelve a un valor no vacío, FALSE cuando falta o está vacía. Un
+     * archivo de datos ilegible, inseguro o mal formado lanza RuntimeException.
      */
     public static function has($key)
     {
@@ -89,7 +90,7 @@ final class TlaniaPlatform
         return array_key_exists($key, $map) && $map[$key] !== '';
     }
 
-    /** Every key of the data file, with the overrides applied. */
+    /** Todas las claves del archivo de datos, con las sustituciones aplicadas. */
     public static function all()
     {
         $map = self::fileMap();
@@ -98,14 +99,14 @@ final class TlaniaPlatform
     }
 
     /**
-     * Parse a data file. $euid is the effective uid the ownership rule applies to (NULL = the
-     * real one); tests pass 0 to check the root rule without being root.
-     * Throws RuntimeException on an unreadable, unsafe or malformed file.
+     * Analiza un archivo de datos. $euid es el uid efectivo al que se aplica la regla de propiedad
+     * (NULL = el real); las pruebas pasan 0 para comprobar la regla de root sin serlo.
+     * Lanza RuntimeException ante un archivo ilegible, inseguro o mal formado.
      */
     public static function parseFile($path, $euid = NULL)
     {
         if (is_null($euid)) $euid = self::euid();
-        // no "@": callers may run an error handler that turns warnings into exceptions
+        // sin "@": quien llama puede tener un manejador de errores que convierte las advertencias en excepciones
         if (!is_file($path) || !is_readable($path)) throw new RuntimeException("cannot open platform data file $path");
         $fh = fopen($path, 'rb');
         if ($fh === FALSE) throw new RuntimeException("cannot open platform data file $path");
@@ -127,12 +128,12 @@ final class TlaniaPlatform
         return self::parseText($text, $path);
     }
 
-    /** Parse data file text; $source names it in error messages. */
+    /** Analiza el texto de un archivo de datos; $source lo nombra en los mensajes de error. */
     public static function parseText($text, $source = 'platform data')
     {
         $map = array();
         foreach (preg_split('/\n/', (string)$text) as $i => $line) {
-            // one CR right before the newline is the line ending (CRLF); any other CR is data
+            // un CR justo antes del salto de línea es el fin de línea (CRLF); cualquier otro CR es dato
             if (substr($line, -1) === "\r") $line = substr($line, 0, -1);
             $t = trim($line, " \t");
             if ($t === '' || $t[0] === '#') continue;
@@ -164,11 +165,11 @@ final class TlaniaPlatform
 
     private static function euid()
     {
-        // without posix the strict (root) rule applies
+        // sin posix se aplica la regla estricta (de root)
         return function_exists('posix_geteuid') ? posix_geteuid() : 0;
     }
 
-    /** fileMap(), with a file error rethrown naming the key that needed it */
+    /** fileMap(), relanzando el error de archivo con el nombre de la clave que lo necesitó */
     private static function fileMapFor($key)
     {
         try {

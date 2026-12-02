@@ -6,21 +6,21 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 /*
- * Platform layer (T14.1, shipped by tlania-config-helpers since D42): TlaniaPlatform
- * (platform/TlaniaPlatform.class.php, installed in /usr/share/tlania/libs/) reads /usr/share/tlania/platform.d/debian13.conf,
- * a key=value file that is parsed, never included or sourced. Checks:
- * - every key of the contract resolves to its Debian 13 value, in PHP and in the shell twin
- *   (platform.sh) alike;
- * - both parsers read the same fixture (comments, blank lines, '=' inside a value, trailing
- *   space) to the same key/value pairs;
- * - unknown and empty keys are errors that name the key;
- * - as root (faked euid 0) a data file that is not root-owned or is group/world-writable is
- *   refused;
- * - $GLOBALS['TLANIA_PLATFORM'] wins per key; the environment alone changes nothing in PHP;
- * - debian13.conf and the EL10 fixture have the same key set; debian13.conf carries no EL word;
- * - neither parser includes, sources or evals its data file.
- * The web stub that loads the class lives in tlania-framework and is tested there.
- * Usage: php tests/platform_layer_test.php
+ * Capa de plataforma (entregada por tlania-config-helpers): TlaniaPlatform
+ * (platform/TlaniaPlatform.class.php, instalada en /usr/share/tlania/libs/) lee /usr/share/tlania/platform.d/debian13.conf,
+ * un archivo clave=valor que se analiza, nunca se incluye ni se ejecuta con source. Comprueba:
+ * - cada clave del contrato se resuelve a su valor de Debian 13, tanto en PHP como en su gemelo
+ *   en shell (platform.sh);
+ * - ambos analizadores leen el mismo archivo de prueba (comentarios, líneas en blanco, '=' dentro de un valor,
+ *   espacio final) y obtienen los mismos pares clave/valor;
+ * - las claves desconocidas y vacías son errores que nombran la clave;
+ * - como root (euid 0 simulado) se rechaza un archivo de datos que no pertenezca a root o que sea
+ *   escribible por el grupo o por todos;
+ * - $GLOBALS['TLANIA_PLATFORM'] prevalece por clave; el entorno por sí solo no cambia nada en PHP;
+ * - debian13.conf y el archivo de prueba de EL10 tienen el mismo conjunto de claves; debian13.conf no menciona EL;
+ * - ningún analizador incluye, ejecuta con source ni evalúa su archivo de datos.
+ * El stub web que carga la clase vive en tlania-framework y se prueba allá.
+ * Uso: php tests/platform_layer_test.php
  */
 error_reporting(E_ALL);
 set_error_handler(function ($no, $str, $file, $line) {
@@ -61,7 +61,7 @@ require_once $class;
 $scratch = sys_get_temp_dir().'/platform_layer_test.'.getmypid();
 @mkdir($scratch, 0700);
 
-/* The contract: Debian 13 value of every key (T14.1 key table, values from the spikes). */
+/* El contrato: valor en Debian 13 de cada clave (tabla de claves de la capa de plataforma, con valores medidos en Debian 13). */
 $expected = array(
     'unit.apache' => 'apache2', 'unit.php_fpm' => 'php8.4-fpm', 'unit.mariadb' => 'mariadb',
     'unit.cron' => 'cron', 'unit.ssh' => 'ssh', 'unit.dhcp4' => 'kea-dhcp4-server',
@@ -150,7 +150,7 @@ $fxWant = array('plain.key' => 'value', 'spaced.key' => 'value with spaces',
 check('PHP parses the parser fixture as specified', $fx === $fxWant, json_encode($fx));
 $shFx = sh_dump($sh, $parserFixture, array_keys($fxWant));
 check('shell parses the parser fixture to the same pairs', $shFx === $fx, json_encode($shFx));
-// T14 verifier F4: one CR before the newline is the line ending; a second CR stays in the value
+// un CR antes del salto de línea es el fin de línea; un segundo CR queda en el valor
 foreach ($fxWant as $k => $v) {
     check("parser fixture key $k: PHP and shell agree", isset($shFx[$k]) && isset($fx[$k]) && $shFx[$k] === $fx[$k],
         json_encode(array('php' => isset($fx[$k]) ? $fx[$k] : NULL, 'sh' => isset($shFx[$k]) ? $shFx[$k] : NULL)));
@@ -158,7 +158,7 @@ foreach ($fxWant as $k => $v) {
 check('a line ending in CR CR LF keeps one CR (PHP)', TlaniaPlatform::parseText("a=1\r\r\nb=2\r\n") === array('a' => "1\r", 'b' => '2'));
 check('a line of two CRs is malformed, not blank (PHP)', throws(function () { TlaniaPlatform::parseText("a=1\n\r\r\n"); }, 'malformed'));
 
-/* ------------------------------------------------------------------ errors name the key */
+/* ------------------------------------------------------------------ los errores nombran la clave */
 $GLOBALS['TLANIA_PLATFORM_FILE'] = $data;
 check('unknown key throws RuntimeException naming it',
     throws(function () { TlaniaPlatform::get('unit.nosuchthing'); }, 'unit.nosuchthing'));
@@ -179,8 +179,8 @@ $GLOBALS['TLANIA_PLATFORM_FILE'] = "$scratch/does-not-exist.conf";
 check('a missing data file throws naming the key',
     throws(function () { TlaniaPlatform::get('unit.apache'); }, 'unit.apache'));
 
-/* T14 verifier F6: pkg() is the identity only when pkg.<name> is absent from a readable, safe,
-   well-formed file; has() is FALSE only for an absent or empty key; a file error throws. */
+/* pkg() es la identidad solo cuando pkg.<nombre> no está en un archivo legible, seguro y
+   bien formado; has() es FALSE solo para una clave ausente o vacía; un error de archivo lanza excepción. */
 file_put_contents("$scratch/pkgempty.conf", "pkg.empty=\nunit.full=x\n");
 foreach (array('malformed' => "$scratch/malformed.conf", 'missing' => "$scratch/does-not-exist.conf") as $what => $f) {
     $GLOBALS['TLANIA_PLATFORM_FILE'] = $f;
@@ -243,8 +243,8 @@ check('an empty override is an error naming the key',
     throws(function () { TlaniaPlatform::get('unit.apache'); }, 'unit.apache'));
 unset($GLOBALS['TLANIA_PLATFORM'], $GLOBALS['TLANIA_PLATFORM_FILE']);
 
-/* The environment alone does not change the PHP result: a child process with only
-   TLANIA_PLATFORM_FILE set must not read that file. */
+/* El entorno por sí solo no cambia el resultado de PHP: un proceso hijo con solo
+   TLANIA_PLATFORM_FILE definida no debe leer ese archivo. */
 file_put_contents("$scratch/env.conf", "unit.apache=from-environment\n");
 $code = 'require '.var_export($class, TRUE).'; try { echo TlaniaPlatform::get("unit.apache"); } catch (RuntimeException $e) { echo "exception"; }';
 $p = proc_open(array(PHP_BINARY, '-r', $code), array(1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $pipes,
