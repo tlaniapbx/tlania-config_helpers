@@ -1,6 +1,6 @@
-# Capa de plataforma de Tlania (contrato T14.1 / T14.3a)
+# Capa de plataforma de Tlania (contrato)
 
-Esta nota es el contrato que consumen los helpers y módulos de Tlania que dependen de la plataforma (nombres de servicio, rutas, usuarios, nombres de paquete). La capa vive en el repositorio tlania-config_helpers y la instala el paquete `tlania-config-helpers` (decisión D42); tlania-framework, tlaniaPBX, tlania-firstboot y cada módulo dependen de ese paquete. La capa es de solo lectura para los demás repositorios: una clave que falta se reporta al dueño de la capa (tlania-config_helpers); no se agrega localmente ni se reemplaza por un literal.
+Esta nota es el contrato que consumen los helpers y módulos de Tlania que dependen de la plataforma (nombres de servicio, rutas, usuarios, nombres de paquete). La capa vive en el repositorio tlania-config_helpers y la instala el paquete `tlania-config-helpers`; tlania-framework, tlaniaPBX, tlania-firstboot y cada módulo dependen de ese paquete. La capa es de solo lectura para los demás repositorios: una clave que falta se reporta al dueño de la capa (tlania-config_helpers); no se agrega localmente ni se reemplaza por un literal.
 
 ## Archivos
 
@@ -14,7 +14,7 @@ Esta nota es el contrato que consumen los helpers y módulos de Tlania que depen
 
 La ruta de cada archivo con `dh_install` está en `debian/tlania-config-helpers.install`; los modos y el dueño root:root son los que aplica `dh_fixperms` por defecto.
 
-No hay detección del sistema operativo: el archivo de datos instalado *es* la plataforma. `debian13.conf` es el único archivo que se distribuye; el fixture de `tests/fixtures/platform.d/` (mismas claves, otros valores) existe solo para las pruebas y demuestra que ningún consumidor depende de un literal (T14.8).
+No hay detección del sistema operativo: el archivo de datos instalado *es* la plataforma. `debian13.conf` es el único archivo que se distribuye; el fixture de `tests/fixtures/platform.d/` (mismas claves, otros valores) existe solo para las pruebas y demuestra que ningún consumidor depende de un literal.
 
 ## Formato del archivo de datos
 
@@ -58,22 +58,22 @@ Ambos analizadores aceptan exactamente los mismos archivos (lo comprueban `tests
 
 ## Claves
 
-Valores de Debian 13; entre paréntesis, el valor del fixture de pruebas cuando es distinto. El comentario junto a cada valor en `debian13.conf` indica de qué spike (`docs/debian/spikes/<nombre>.md` de tlania-distro) o de qué comprobación en `tlania/base:deb13` proviene.
+Valores de Debian 13; entre paréntesis, el valor del fixture de pruebas cuando es distinto. El comentario junto a cada valor en `debian13.conf` indica cómo se obtuvo: medido en un contenedor Debian 13 o confirmado en la imagen `tlania/base:deb13`.
 
 | Grupo | Claves |
 |---|---|
 | `unit.*` (sin sufijo) | `apache`=apache2 (httpd) · `php_fpm`=php8.4-fpm (php-fpm) · `mariadb`=mariadb · `cron`=cron (crond) · `ssh`=ssh (sshd) · `dhcp4`=kea-dhcp4-server (kea-dhcp4) · `tftp`=tftpd-hpa (tftp) · `imap`=cyrus-imapd · `postfix` · `fail2ban` · `ntp`=chrony (chronyd) · `prosody` · `ftp`=vsftpd · `network`=NetworkManager · `asterisk` · `dahdi` · `spamd`=spamd (spamassassin) |
 | `dir.*` | `apache_conf`=/etc/apache2/conf-available · `php_fpm_confd`=/etc/php/8.4/fpm/conf.d · `php_cli_confd`=/etc/php/8.4/cli/conf.d · `php_fpm_pool`=/etc/php/8.4/fpm/pool.d · `mariadb_confd`=/etc/mysql/mariadb.conf.d · `php_sessions`=/var/lib/php/session-asterisk · `tls`=/etc/ssl/tlania · `cyrus_spool`=/var/spool/cyrus · `cyrus_lib`=/var/lib/cyrus · `cyrus_partition`=/var/spool/cyrus/mail (/var/spool/imap) · `tftp_root`=/srv/tftp · `asterisk_modules`=/usr/lib/asterisk/modules · `roundcube_share`=/usr/share/roundcube · `roundcube_etc`=/etc/roundcube · `roundcube_log`=/var/log/roundcube |
-| `file.*` | `tls_cert`=/etc/ssl/tlania/tlania.crt · `tls_key`=/etc/ssl/tlania/tlania.key · `prosody_cert`=/etc/ssl/tlania/prosody.crt · `prosody_key`=/etc/ssl/tlania/prosody.key · `ca_bundle`=/etc/ssl/certs/ca-certificates.crt · `openssl_cnf`=/etc/ssl/openssl.cnf · `apache_ssl_vhost`=/etc/apache2/sites-available/tlania-ssl.conf (vhost propio de Tlania; `default-ssl.conf` es conffile de apache2, D26) · `apache_error_log`=/var/log/apache2/error.log · `mail_log`=/var/log/mail.log · `php_timezone_ini`=/etc/php/8.4/mods-available/tlania-timezone.ini · `sasldb`=/etc/sasldb2 · `sasl_smtpd_conf`=/etc/postfix/sasl/smtpd.conf · `imapd_conf`=/etc/imapd.conf · `cyrus_conf`=/etc/cyrus.conf · `tftp_defaults`=/etc/default/tftpd-hpa · `vsftpd_conf`=/etc/vsftpd.conf · `odbc_mariadb_driver`=/usr/lib/x86_64-linux-gnu/odbc/libmaodbc.so · `mariadb_socket`=/run/mysqld/mysqld.sock · `os_release`=/etc/os-release · `product_release`=/etc/tlania-release · `apt_sources`=/etc/apt/sources.list.d/tlania.sources |
+| `file.*` | `tls_cert`=/etc/ssl/tlania/tlania.crt · `tls_key`=/etc/ssl/tlania/tlania.key · `prosody_cert`=/etc/ssl/tlania/prosody.crt · `prosody_key`=/etc/ssl/tlania/prosody.key · `ca_bundle`=/etc/ssl/certs/ca-certificates.crt · `openssl_cnf`=/etc/ssl/openssl.cnf · `apache_ssl_vhost`=/etc/apache2/sites-available/tlania-ssl.conf (vhost propio de Tlania; `default-ssl.conf` es conffile de apache2) · `apache_error_log`=/var/log/apache2/error.log · `mail_log`=/var/log/mail.log · `php_timezone_ini`=/etc/php/8.4/mods-available/tlania-timezone.ini · `sasldb`=/etc/sasldb2 · `sasl_smtpd_conf`=/etc/postfix/sasl/smtpd.conf · `imapd_conf`=/etc/imapd.conf · `cyrus_conf`=/etc/cyrus.conf · `tftp_defaults`=/etc/default/tftpd-hpa · `vsftpd_conf`=/etc/vsftpd.conf · `odbc_mariadb_driver`=/usr/lib/x86_64-linux-gnu/odbc/libmaodbc.so · `mariadb_socket`=/run/mysqld/mysqld.sock · `os_release`=/etc/os-release · `product_release`=/etc/tlania-release · `apt_sources`=/etc/apt/sources.list.d/tlania.sources |
 | `odbc.*` | `mariadb_driver_name`=MariaDB Unicode (MariaDB): nombre de la sección del driver en `/etc/odbcinst.ini` |
 | `user.*`, `group.*` | `user.php`=asterisk · `group.web`=www-data (apache) · `user.cyrus`=cyrus · `group.sasldb`=sasl (mail) · `group.tls_key`=ssl-cert (root) |
 | `bin.*` | `service_wrapper`=/usr/sbin/tlania-service · `reconstruct`=/usr/lib/cyrus/bin/reconstruct (/usr/sbin/reconstruct) · `cyr_quota`=/usr/lib/cyrus/bin/quota (/usr/sbin/cyr_quota) · `cyr_expire`=/usr/lib/cyrus/bin/cyr_expire (/usr/sbin/cyr_expire) · `spamd`=/usr/sbin/spamd (/usr/bin/spamd) · `pkg_query`=/usr/bin/dpkg-query · `pkg_manager`=/usr/bin/apt-get |
-| `pkg.*` (nombre lógico → paquete, D24) | `pkg.tlaniaPBX`=tlaniapbx · `pkg.tlania-email_admin`=tlania-email-admin · `pkg.tlania-my_extension`=tlania-my-extension · `pkg.tlania-config_helpers`=tlania-config-helpers · `pkg.asterisk`=tlania-asterisk · `pkg.dahdi`=tlania-dahdi-dkms · `pkg.RoundCubeMail`=roundcube · `pkg.hylafax`=hylafax-server · identidad para el resto (`pkg()` / `platform_pkg_*`) |
+| `pkg.*` (nombre lógico → paquete) | `pkg.tlaniaPBX`=tlaniapbx · `pkg.tlania-email_admin`=tlania-email-admin · `pkg.tlania-my_extension`=tlania-my-extension · `pkg.tlania-config_helpers`=tlania-config-helpers · `pkg.asterisk`=tlania-asterisk · `pkg.dahdi`=tlania-dahdi-dkms · `pkg.RoundCubeMail`=roundcube · `pkg.hylafax`=hylafax-server · identidad para el resto (`pkg()` / `platform_pkg_*`) |
 | `log.*`, `apt.*` | `log.mail_source`=journal (file) · `apt.testing_suite`=tlania-13-testing (tlania-testing) |
 
-Diferencias respecto de la tabla del plan, tomadas de las mediciones: `dir.php_sessions` es `/var/lib/php/session-asterisk` (S-WEB, comprobación 4; el plan decía `sessions-tlania`); `group.sasldb` es `sasl` (S-MAIL: `/etc/sasldb2` es `root:sasl 0660`); `file.sasldb` es `/etc/sasldb2` (S-MAIL: trixie no tiene `/etc/sasl2`).
+Valores que difieren de lo previsto originalmente, tomados de las mediciones: `dir.php_sessions` es `/var/lib/php/session-asterisk` (se había previsto `sessions-tlania`); `group.sasldb` es `sasl` (`/etc/sasldb2` es `root:sasl 0660`); `file.sasldb` es `/etc/sasldb2` (trixie no tiene `/etc/sasl2`).
 
-## Servicios: `tlania-service` y sudoers (T14.3a)
+## Servicios: `tlania-service` y sudoers
 
 La única línea de sudo para servicios es:
 
@@ -117,4 +117,4 @@ if platform_pkg_installed dahdi; then ...; fi
 
 Pruebas: las pruebas en proceso inyectan `$GLOBALS['TLANIA_PLATFORM']` (o `$GLOBALS['TLANIA_PLATFORM_FILE']`); las pruebas que lanzan subprocesos sustituyen las rutas de la clase y del archivo de datos por las del checkout hermano `../tlania-config_helpers` (`platform/TlaniaPlatform.class.php`, `platform/platform.sh`, `platform/platform.d/debian13.conf`; patrón Sandbox) y fallan con un mensaje claro si ese checkout no está o exportan `TLANIA_PLATFORM_FILE` para el shell. Sin root, sin red y sin herramientas exclusivas de Debian.
 
-Prohibido en los consumidores: leer `/etc/os-release` para decidir rutas, sondear `is_dir('/etc/apache2')`, volver a un literal de ruta cuando falta una clave (salvo los lectores de copias de seguridad antiguas que nombran T14.5/T14.7), y `eval`/`source` del archivo de datos.
+Prohibido en los consumidores: leer `/etc/os-release` para decidir rutas, sondear `is_dir('/etc/apache2')`, volver a un literal de ruta cuando falta una clave (salvo los lectores de copias de seguridad antiguas, que nombran las rutas de origen), y `eval`/`source` del archivo de datos.
