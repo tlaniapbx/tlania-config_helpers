@@ -1,43 +1,43 @@
-.TH TLANIA-CHANGE-LANGUAGE 8 "November 2026" "tlania-config-helpers" "Tlania administration"
-.SH NAME
-tlania-change-language \- set the language of the Tlania web interface and of the PBX
-.SH SYNOPSIS
+.TH TLANIA-CHANGE-LANGUAGE 8 "November 2026" "tlania-config-helpers" "Administración de Tlania"
+.SH NOMBRE
+tlania-change-language \- establece el idioma de la interfaz web de Tlania y de la PBX
+.SH SINOPSIS
 .B tlania-change-language
 .RI [ language ]
-.SH DESCRIPTION
+.SH DESCRIPCIÓN
 .B tlania-change-language
-sets one language for the Tlania web interface
+establece un solo idioma para la interfaz web de Tlania
 .RI ( /var/www/db/settings.db ),
-the SIP, PJSIP and IAX channels, DAHDI
+los canales SIP, PJSIP e IAX, DAHDI
 .RI ( /etc/asterisk/chan_dahdi.conf ),
-tlaniaPBX and, when installed, FOP2; it then reloads the PBX with
+tlaniaPBX y, cuando está instalado, FOP2; después recarga la PBX con
 .BR "amportal a r" .
-It runs as root and reads the MariaDB root password from
+Se ejecuta como root y lee la contraseña de root de MariaDB de
 .IR /etc/tlania.conf .
 .PP
-Without an argument, a selection saved in
+Sin argumento, se aplica la selección guardada en
 .I /tmp/ipbx.lang
-by an earlier run is applied (only a regular file owned by root and writable by nobody else
-is trusted); when there is none, a
+por una ejecución anterior (solo se confía en un archivo regular propiedad de root y que nadie más pueda escribir);
+cuando no existe, un menú de
 .BR dialog (1)
-menu asks for the language and saves the selection there.
-.SH ARGUMENTS
+solicita el idioma y guarda allí la selección.
+.SH ARGUMENTOS
 .TP
 .I language
-One of
+Uno de
 .BR en ,
 .BR es ,
 .BR fr ,
 .B pt_BR
-or
+o
 .B pr
-(Persian). The change is applied without a menu.
-.SH EXIT STATUS
-0 success; 1 invalid language, dialog missing or the database is not reachable; 2 no language
-was selected; 3 the selection file cannot be written or the reload failed.
-.SH FILES
+(persa). El cambio se aplica sin mostrar el menú.
+.SH ESTADO DE SALIDA
+0 éxito; 1 idioma no válido, falta dialog o la base de datos no está accesible; 2 no se
+seleccionó ningún idioma; 3 no se pudo escribir el archivo de selección o falló la recarga.
+.SH ARCHIVOS
 .I /etc/tlania.conf
 .br
 .I /tmp/ipbx.lang
-.SH SEE ALSO
+.SH VÉASE TAMBIÉN
 .BR tlania-change-sip (8)

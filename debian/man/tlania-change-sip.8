@@ -1,44 +1,44 @@
-.TH TLANIA-CHANGE-SIP 8 "November 2026" "tlania-config-helpers" "Tlania administration"
-.SH NAME
-tlania-change-sip \- give chan_pjsip the default SIP ports
-.SH SYNOPSIS
+.TH TLANIA-CHANGE-SIP 8 "November 2026" "tlania-config-helpers" "Administración de Tlania"
+.SH NOMBRE
+tlania-change-sip \- asigna a chan_pjsip los puertos SIP predeterminados
+.SH SINOPSIS
 .B tlania-change-sip
-.SH DESCRIPTION
+.SH DESCRIPCIÓN
 .B tlania-change-sip
-gives the PJSIP channel driver of Asterisk (chan_pjsip) the default SIP ports: 5060, and 5061
-for TLS.
-Asterisk 22 and 24 have no chan_sip, so PJSIP is the only driver and the command asks
-nothing.
-The chan_sip settings of tlaniaPBX keep the secondary ports 5066 and 5067 with WebSocket
-support disabled, so the two settings never collide.
-The ports are stored in the tlaniaPBX settings and the PBX is reloaded with
+asigna al controlador de canal PJSIP de Asterisk (chan_pjsip) los puertos SIP predeterminados: 5060 y 5061
+para TLS.
+Asterisk 22 y 24 no tienen chan_sip, así que PJSIP es el único controlador y el comando no
+pregunta nada.
+Los ajustes de chan_sip de tlaniaPBX conservan los puertos secundarios 5066 y 5067 con el soporte de WebSocket
+deshabilitado, por lo que ambos ajustes nunca chocan.
+Los puertos se guardan en los ajustes de tlaniaPBX y la PBX se recarga con
 .BR "amportal a r" .
-While the reload runs, a short
+Mientras se ejecuta la recarga, un breve cuadro informativo de
 .BR dialog (1)
-information box shows the Tlania logo.
+muestra el logotipo de Tlania.
 .PP
-It runs as root and reads the MariaDB root password from
+Se ejecuta como root y lee la contraseña de root de MariaDB de
 .IR /etc/tlania.conf .
-First boot runs it through
+El primer arranque lo ejecuta mediante
 .BR "tlania-admin-passwords \-\-init" .
-On Asterisk 11 it changes nothing.
-.SH EXIT STATUS
+En Asterisk 11 no cambia nada.
+.SH ESTADO DE SALIDA
 .TP
 .B 0
-Success, or Asterisk 11 (nothing to do).
+Éxito, o Asterisk 11 (nada que hacer).
 .TP
 .B 1
-.BR dialog (1)
-is missing,
+Falta
+.BR dialog (1),
 .I /etc/tlania.conf
-has no MariaDB root password, or the database is not available.
+no tiene la contraseña de root de MariaDB, o la base de datos no está disponible.
 .TP
 .B 3
-The reload failed.
-.SH FILES
+Falló la recarga.
+.SH ARCHIVOS
 .TP
 .I /etc/tlania.conf
-MariaDB root password
+Contraseña de root de MariaDB
 .RB ( mysqlrootpwd ).
-.SH SEE ALSO
+.SH VÉASE TAMBIÉN
 .BR tlania-change-language (8)
