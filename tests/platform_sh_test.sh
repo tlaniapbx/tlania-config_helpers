@@ -87,7 +87,7 @@ fi
 mkdir "$tmp/bin"
 cat > "$tmp/bin/dpkg-query" <<'EOF'
 #!/bin/sh
-# stub: logs its argv; tlaniapbx installed 5.0.0.7, tlania-security not installed
+# stub: registra su argv; tlaniapbx instalado 5.0.0.7, tlania-security no instalado
 echo "$*" >> "${0%/bin/dpkg-query}/calls"
 pkg=$(eval echo "\${$#}")
 case "$pkg" in

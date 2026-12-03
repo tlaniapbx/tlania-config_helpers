@@ -258,7 +258,7 @@ check('the class reads no environment variable', !preg_match('/\bgetenv\s*\(|\$_
 check('the default data file is the installed debian13.conf',
     TlaniaPlatform::DEFAULT_FILE === '/usr/share/tlania/platform.d/debian13.conf');
 
-/* ------------------------------------------------------------------ data file rules */
+/* ------------------------------------------------------------------ reglas del archivo de datos */
 $GLOBALS['TLANIA_PLATFORM_FILE'] = $el10;
 $elAll = TlaniaPlatform::all();
 check('debian13.conf and test-el10.conf have the same key set',
