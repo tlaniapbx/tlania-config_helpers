@@ -105,7 +105,7 @@ fi
 }
 
 # Asterisk lee defaultlanguage de asterisk.conf solo al arrancar: «amportal a r» y «core reload» no
-# lo releen (T3-13). Si el idioma en ejecución es otro, se pide a Asterisk que se reinicie cuando no
+# lo releen. Si el idioma en ejecución es otro, se pide a Asterisk que se reinicie cuando no
 # haya llamadas activas («core restart when convenient»), sin cortar ninguna. Si Asterisk no está en
 # marcha no hace falta: tomará el idioma nuevo al arrancar.
 function apply_asterisk_language() {
