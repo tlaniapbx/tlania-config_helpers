@@ -3,7 +3,7 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# T3-13: tlania-change-language escribe defaultlanguage en asterisk.conf, pero Asterisk solo lee
+# tlania-change-language escribe defaultlanguage en asterisk.conf, pero Asterisk solo lee
 # ese valor al arrancar y «amportal a r» no lo relee. Verifica que el comando pida a Asterisk
 # reiniciarse cuando no haya llamadas, y solo si el idioma en ejecución es otro. Asterisk se simula.
 set -u
