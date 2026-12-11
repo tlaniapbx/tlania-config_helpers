@@ -68,7 +68,7 @@ $expected = array(
     'unit.tftp' => 'tftpd-hpa', 'unit.imap' => 'cyrus-imapd', 'unit.postfix' => 'postfix',
     'unit.fail2ban' => 'fail2ban', 'unit.ntp' => 'chrony', 'unit.prosody' => 'prosody',
     'unit.ftp' => 'vsftpd', 'unit.network' => 'NetworkManager', 'unit.asterisk' => 'asterisk',
-    'unit.dahdi' => 'dahdi', 'unit.spamd' => 'spamd',
+    'unit.dahdi' => 'tlania-dahdi', 'unit.spamd' => 'spamd',
     'dir.apache_conf' => '/etc/apache2/conf-available',
     'dir.php_fpm_confd' => '/etc/php/8.4/fpm/conf.d', 'dir.php_cli_confd' => '/etc/php/8.4/cli/conf.d',
     'dir.php_fpm_pool' => '/etc/php/8.4/fpm/pool.d', 'dir.mariadb_confd' => '/etc/mysql/mariadb.conf.d',
@@ -96,7 +96,7 @@ $expected = array(
     'bin.pkg_manager' => '/usr/bin/apt-get',
     'pkg.tlaniaPBX' => 'tlaniapbx', 'pkg.tlania-email_admin' => 'tlania-email-admin',
     'pkg.tlania-my_extension' => 'tlania-my-extension', 'pkg.tlania-config_helpers' => 'tlania-config-helpers',
-    'pkg.asterisk' => 'tlania-asterisk', 'pkg.dahdi' => 'tlania-dahdi-dkms', 'pkg.RoundCubeMail' => 'roundcube', 'pkg.hylafax' => 'hylafax-server',
+    'pkg.asterisk' => 'tlania-asterisk', 'pkg.dahdi' => 'tlania-dahdi', 'pkg.RoundCubeMail' => 'roundcube', 'pkg.hylafax' => 'hylafax-server',
     'log.mail_source' => 'journal', 'apt.testing_suite' => 'tlania-13-testing',
 );
 
