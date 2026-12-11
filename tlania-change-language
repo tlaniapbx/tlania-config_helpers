@@ -104,6 +104,20 @@ fi
 fi
 }
 
+# Asterisk lee defaultlanguage de asterisk.conf solo al arrancar: «amportal a r» y «core reload» no
+# lo releen. Si el idioma en ejecución es otro, se pide a Asterisk que se reinicie cuando no
+# haya llamadas activas («core restart when convenient»), sin cortar ninguna. Si Asterisk no está en
+# marcha no hace falta: tomará el idioma nuevo al arrancar.
+function apply_asterisk_language() {
+    local running
+    running=$(asterisk -rx 'core show settings' 2>/dev/null) || return 0
+    running=$(sed -n 's/^[[:space:]]*Default language:[[:space:]]*//p' <<< "$running")
+    [ -z "$running" ] || [ "$running" = "$selLang" ] && return 0
+    timeout 10 asterisk -rx 'core restart when convenient' &> /dev/null
+    echo "NOTICE: Asterisk will restart when there are no active calls to apply the default language '$selLang'."
+    return 0
+}
+
 # /tmp/ipbx.lang lleva la selección a install_amp e tlania-admin-passwords
 # (root). /tmp es escribible por todos: solo se confía en un archivo regular propiedad de root que nadie
 # más puede escribir, y se analiza, nunca se carga con source.
@@ -238,3 +252,4 @@ fi
 # establecer realmente el idioma y recargar
 set_language
 reload_amportal
+apply_asterisk_language

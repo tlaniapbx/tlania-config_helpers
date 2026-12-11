@@ -21,6 +21,26 @@ por una ejecución anterior (solo se confía en un archivo regular propiedad de 
 cuando no existe, un menú de
 .BR dialog (1)
 solicita el idioma y guarda allí la selección.
+.PP
+El idioma predeterminado de Asterisk
+.RI ( defaultlanguage
+en
+.IR /etc/asterisk/asterisk.conf )
+solo se lee al arrancar Asterisk: ni
+.B "amportal a r"
+ni
+.B "core reload"
+lo releen. Si Asterisk está en marcha con otro idioma predeterminado, el comando solicita
+.B "asterisk \-rx 'core restart when convenient'"
+y muestra un aviso
+.BR NOTICE: .
+Asterisk se reinicia en cuanto no haya llamadas activas, sin cortar ninguna; mientras haya
+llamadas sigue con el idioma anterior. Si el idioma ya coincide no se reinicia, y si Asterisk
+está detenido tomará el idioma nuevo al arrancar. Para comprobarlo:
+.PP
+.RS
+.B asterisk \-rx 'core show settings' | grep 'Default language'
+.RE
 .SH ARGUMENTOS
 .TP
 .I language
